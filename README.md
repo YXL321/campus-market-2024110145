@@ -13,7 +13,8 @@ Campus Market Seed 是《校园轻集市》课程的统一种子仓库（Seed Re
 本仓库是所有同学开展项目实践的起点。
 
 ⸻
-
+git config --global user.name "YXL321"
+git config --global user.email "1908158826@qq.com"
 项目目标
 
 通过本课程，你将完成一个基于 Vue 3 的校园轻集市前端项目，并体验真实的软件工程开发流程。
