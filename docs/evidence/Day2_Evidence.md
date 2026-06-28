@@ -32,7 +32,7 @@
   1. 检查并确认所有页面名称与文件名对应，确保无错别字和无关页面；
   2. 删除了 Day1 遗留的 4 个不匹配页面（ListView、DetailView、BoardView、ProfileView），确保项目结构与 Day2 规范一致；
   3. 简化了 PublishView 和 MessageView，移除了 Day1 阶段过度复杂的模拟数据和表单逻辑（如 ref 状态、v-for 列表、click 事件处理函数），使页面回归到基础骨架；
-  4. 将 App.vue 从移动端布局（max-width: 480px 居中、底部导航栏）改为 PC 端布局（1200px 居中内容区、顶部导航）；
+  4. 将 App.vue 从移动端布局（max-width: 480px 居中、底部导航栏）改为 PC 端布局 （1200px 居中内容区、顶部导航）；
   5. 重建了 HomeView 首页，添加了业务分类展示区域和推荐信息区域，使其更贴合首页实际功能；
   6. 确认路由路径语义清晰（如 /lost-found 而非 /lostfound），路由名称采用驼峰命名，meta.title 与页面标题一致。
 
