@@ -1,5 +1,6 @@
 <template>
-  <div class="item-card">
+  <div class="item-card" @click="$emit('click')">
+    <div class="card-accent"></div>
     <div class="card-header">
       <slot name="header">
         <span class="card-tag">{{ tag }}</span>
@@ -14,6 +15,9 @@
     <div class="card-footer">
       <slot name="footer"></slot>
     </div>
+    <div class="card-hint">
+      <span>点击查看详情 →</span>
+    </div>
   </div>
 </template>
 
@@ -25,6 +29,10 @@ const props = defineProps<{
   description: string
   tag?: string
   status?: string
+}>()
+
+defineEmits<{
+  click: []
 }>()
 
 const statusClass = computed(() => {
@@ -54,16 +62,40 @@ const statusText = computed(() => {
 .item-card {
   background: #fff;
   border: 1px solid #e5e7eb;
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 20px;
-  transition: all 0.2s;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
   display: flex;
   flex-direction: column;
+  position: relative;
+  overflow: hidden;
 }
+
+.card-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #f59e0b);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
 .item-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(37, 99, 235, 0.1);
+  border-color: #c7d2fe;
+}
+
+.item-card:hover .card-accent {
+  opacity: 1;
+}
+
+.item-card:hover .card-hint {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .card-header {
@@ -118,6 +150,10 @@ const statusText = computed(() => {
   line-height: 1.6;
   margin-bottom: 12px;
   flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .card-info {
@@ -131,5 +167,16 @@ const statusText = computed(() => {
 .card-footer {
   padding-top: 12px;
   border-top: 1px solid #f3f4f6;
+}
+
+.card-hint {
+  text-align: center;
+  font-size: 12px;
+  color: #2563eb;
+  margin-top: 10px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: all 0.3s;
+  font-weight: 500;
 }
 </style>

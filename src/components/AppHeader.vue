@@ -9,8 +9,8 @@
     <AppNav />
 
     <div class="header-right">
-      <span class="header-action">🔔</span>
-      <span class="header-action">👤</span>
+      <span class="header-action" title="通知">🔔</span>
+      <span class="header-action" title="个人中心">👤</span>
     </div>
   </header>
 </template>
@@ -23,11 +23,13 @@ import AppNav from './AppNav.vue'
 .app-header {
   height: 64px;
   padding: 0 32px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid rgba(229, 231, 235, 0.5);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -45,12 +47,16 @@ import AppNav from './AppNav.vue'
 
 .logo-icon {
   font-size: 28px;
+  filter: drop-shadow(0 2px 4px rgba(37, 99, 235, 0.2));
 }
 
 .logo-text {
   font-size: 18px;
   font-weight: 700;
-  color: #1f2937;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .slogan {
@@ -73,10 +79,11 @@ import AppNav from './AppNav.vue'
   cursor: pointer;
   padding: 6px;
   border-radius: 8px;
-  transition: background 0.2s;
+  transition: all 0.2s;
 }
 
 .header-action:hover {
-  background: #f3f4f6;
+  background: rgba(37, 99, 235, 0.08);
+  transform: scale(1.1);
 }
 </style>
