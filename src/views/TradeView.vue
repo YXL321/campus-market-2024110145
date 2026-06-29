@@ -1,5 +1,5 @@
 <template>
-  <main class="page trade-page">
+  <main class="page">
     <!-- 页面头部 -->
     <div class="page-hero">
       <div class="hero-bg"></div>
@@ -142,98 +142,89 @@ function statusLabel(s: string): string {
 <style scoped>
 .page { padding: 0; }
 
-/* Hero */
+/* ===== Hero ===== */
 .page-hero {
   position: relative;
-  padding: 40px 32px;
-  border-radius: 16px;
-  margin-bottom: 24px;
+  padding: 42px 36px;
+  border-radius: 18px;
+  margin-bottom: 28px;
   overflow: hidden;
 }
 .hero-bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 50%, #7c3aed 100%);
-  opacity: 0.06;
-  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(66,133,244,0.07) 0%, rgba(167,139,250,0.05) 100%);
+  border-radius: 18px;
 }
-.hero-content {
-  position: relative;
-  text-align: center;
-}
+.hero-content { position: relative; text-align: center; }
 .hero-content h1 {
   font-size: 30px;
   margin-bottom: 6px;
-  background: linear-gradient(135deg, #1d4ed8, #7c3aed);
+  font-weight: 800;
+  background: linear-gradient(135deg, #4285F4, #A78BFA);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
-.hero-content p {
-  color: #6b7280;
-  font-size: 15px;
-}
+.hero-content p { color: #6B7280; font-size: 15px; }
 
-/* 筛选栏 */
+/* ===== 筛选栏 ===== */
 .filter-bar { margin-bottom: 24px; }
 .search-box {
-  display: flex; align-items: center; gap: 8px;
-  background: rgba(255,255,255,0.8);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(229,231,235,0.8);
+  display: flex; align-items: center; gap: 10px;
+  background: #FFFFFF;
+  border: 1px solid #F3F4F6;
   border-radius: 12px;
   padding: 12px 18px; margin-bottom: 12px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  transition: border-color 0.2s;
 }
-.search-box input {
-  border: none; outline: none; flex: 1; font-size: 14px; background: transparent;
-}
+.search-box:focus-within { border-color: #4285F4; }
+.search-box input { border: none; outline: none; flex: 1; font-size: 14px; }
 .search-icon { font-size: 16px; }
 
 .filter-tags { display: flex; gap: 8px; flex-wrap: wrap; }
 .tag {
   padding: 7px 16px; border-radius: 20px; font-size: 13px;
-  background: rgba(255,255,255,0.8);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(229,231,235,0.6);
-  cursor: pointer; transition: all 0.2s;
+  background: #FFFFFF; border: 1px solid #F3F4F6;
+  cursor: pointer; transition: all 0.25s;
 }
-.tag:hover { border-color: #2563eb; color: #2563eb; transform: translateY(-1px); }
+.tag:hover { border-color: #4285F4; color: #4285F4; }
 .tag.active {
-  background: linear-gradient(135deg, #2563eb, #4f46e5);
-  color: #fff; border-color: transparent;
-  box-shadow: 0 2px 8px rgba(37,99,235,0.3);
+  background: #4285F4; color: #fff; border-color: #4285F4;
+  box-shadow: 0 2px 8px rgba(66,133,244,0.25);
 }
 
-/* 网格 */
+/* ===== 网格 ===== */
 .trade-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 
 .trade-price-row { display: flex; justify-content: space-between; align-items: center; }
-.price { font-size: 22px; font-weight: 700; color: #e74c3c; }
-.condition { font-size: 12px; color: #10b981; background: #d1fae5; padding: 3px 10px; border-radius: 6px; font-weight: 600; }
-
-/* 弹窗 */
-.modal-subtitle { text-align: center; color: #2563eb; font-size: 13px; font-weight: 600; margin: 4px 0 0; }
-
-.meta-item {
-  display: flex; flex-direction: column; gap: 2px;
+.price { font-size: 22px; font-weight: 700; color: #FB923C; }
+.condition {
+  font-size: 12px; color: #34D399; background: rgba(52,211,153,0.1);
+  padding: 3px 10px; border-radius: 6px; font-weight: 600;
 }
-.meta-label { font-size: 11px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
-.meta-value { font-size: 14px; color: #1f2937; font-weight: 600; }
-.price-highlight { color: #e74c3c; font-size: 18px; }
 
-.status-badge { display: inline-block; padding: 2px 10px; border-radius: 6px; font-size: 13px; }
-.badge-open { background: #d1fae5; color: #059669; }
-.badge-closed { background: #f3f4f6; color: #6b7280; }
-.badge-done { background: #dbeafe; color: #1d4ed8; }
+/* ===== 弹窗 ===== */
+.modal-subtitle { text-align: center; color: #4285F4; font-size: 13px; font-weight: 600; margin: 4px 0 0; }
+
+.meta-item { display: flex; flex-direction: column; gap: 2px; }
+.meta-label { font-size: 11px; color: #9CA3AF; font-weight: 600; letter-spacing: 0.3px; }
+.meta-value { font-size: 14px; color: #1F2937; font-weight: 600; }
+.price-highlight { color: #FB923C; font-size: 18px; }
+
+.status-badge { display: inline-block; padding: 2px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+.badge-open { background: rgba(52,211,153,0.1); color: #34D399; }
+.badge-closed { background: #F3F4F6; color: #9CA3AF; }
+.badge-done { background: rgba(66,133,244,0.08); color: #4285F4; }
 
 .btn-primary {
   padding: 10px 24px; border-radius: 10px; border: none;
-  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  background: linear-gradient(135deg, #4285F4, #A78BFA);
   color: #fff; font-size: 14px; font-weight: 600; cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.25s; box-shadow: 0 2px 10px rgba(66,133,244,0.2);
 }
-.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,0.3); }
-.btn-secondary { padding: 10px 24px; border-radius: 10px; border: 1px solid #e5e7eb; background: #fff; color: #374151; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-.btn-secondary:hover { background: #f3f4f6; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(66,133,244,0.3); }
+.btn-secondary { padding: 10px 24px; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFFFFF; color: #4B5563; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.btn-secondary:hover { background: #F3F4F6; }
 </style>

@@ -59,7 +59,7 @@ function close() {
   emit('close')
 }
 
-// ESC 关闭
+// ESC 关闭 + 背景滚动锁定
 watch(
   () => props.visible,
   (val) => {
@@ -68,9 +68,7 @@ watch(
         if (e.key === 'Escape') close()
       }
       document.addEventListener('keydown', handler)
-      // 阻止背景滚动
       document.body.style.overflow = 'hidden'
-      // 清理
       watch(
         () => props.visible,
         (v) => {
@@ -117,9 +115,9 @@ const statusText = computed(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(31, 41, 55, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   padding: 24px;
 }
 
@@ -130,25 +128,25 @@ const statusText = computed(() => {
   max-width: 560px;
   max-height: 85vh;
   overflow-y: auto;
-  background: #fff;
+  background: #FFFFFF;
   border-radius: 20px;
   box-shadow:
-    0 25px 60px rgba(0, 0, 0, 0.15),
-    0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+    0 24px 56px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(255, 255, 255, 0.6) inset;
   padding: 36px 32px 28px;
 }
 
 /* 关闭按钮 */
 .modal-close {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 14px;
+  right: 14px;
   width: 36px;
   height: 36px;
   border-radius: 50%;
   border: none;
-  background: #f3f4f6;
-  color: #6b7280;
+  background: #F3F4F6;
+  color: #6B7280;
   font-size: 16px;
   cursor: pointer;
   display: flex;
@@ -158,8 +156,8 @@ const statusText = computed(() => {
   line-height: 1;
 }
 .modal-close:hover {
-  background: #fee2e2;
-  color: #dc2626;
+  background: #FEE2E2;
+  color: #EF4444;
 }
 
 /* 头部 */
@@ -171,7 +169,7 @@ const statusText = computed(() => {
 .modal-icon {
   font-size: 56px;
   margin-bottom: 12px;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.08));
 }
 
 .modal-title-row {
@@ -184,8 +182,9 @@ const statusText = computed(() => {
 
 .modal-title-row h2 {
   font-size: 22px;
-  color: #1f2937;
+  color: #1F2937;
   margin: 0;
+  font-weight: 700;
 }
 
 .modal-status {
@@ -196,20 +195,20 @@ const statusText = computed(() => {
 }
 
 .status-open {
-  background: #d1fae5;
-  color: #059669;
+  background: rgba(52, 211, 153, 0.1);
+  color: #34D399;
 }
 .status-closed {
-  background: #f3f4f6;
-  color: #6b7280;
+  background: #F3F4F6;
+  color: #9CA3AF;
 }
 .status-done {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: rgba(66, 133, 244, 0.08);
+  color: #4285F4;
 }
 .status-assigned {
-  background: #fef3c7;
-  color: #d97706;
+  background: rgba(251, 146, 60, 0.1);
+  color: #FB923C;
 }
 
 /* 正文 */
@@ -219,7 +218,7 @@ const statusText = computed(() => {
 
 .modal-desc {
   font-size: 15px;
-  color: #4b5563;
+  color: #4B5563;
   line-height: 1.8;
   margin: 0;
 }
@@ -230,9 +229,10 @@ const statusText = computed(() => {
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   margin-bottom: 24px;
-  padding: 16px;
-  background: #f9fafb;
-  border-radius: 12px;
+  padding: 18px;
+  background: #F8F9FF;
+  border-radius: 14px;
+  border: 1px solid #F3F4F6;
 }
 
 /* 底部 */
@@ -245,17 +245,17 @@ const statusText = computed(() => {
 .btn-secondary {
   padding: 10px 24px;
   border-radius: 10px;
-  border: 1px solid #e5e7eb;
-  background: #fff;
-  color: #374151;
+  border: 1px solid #E5E7EB;
+  background: #FFFFFF;
+  color: #4B5563;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
 }
 .btn-secondary:hover {
-  background: #f3f4f6;
-  border-color: #d1d5db;
+  background: #F3F4F6;
+  border-color: #D1D5DB;
 }
 
 /* 过渡动画 */
@@ -273,7 +273,7 @@ const statusText = computed(() => {
 }
 .modal-enter-from .modal-container {
   opacity: 0;
-  transform: scale(0.9) translateY(20px);
+  transform: scale(0.92) translateY(24px);
 }
 
 .modal-leave-to {

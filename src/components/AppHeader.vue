@@ -23,37 +23,38 @@ import AppNav from './AppNav.vue'
 .app-header {
   height: 64px;
   padding: 0 32px;
-  border-bottom: 1px solid rgba(229, 231, 235, 0.5);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(229, 231, 235, 0.4);
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 2px 20px rgba(66, 133, 244, 0.06);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   text-decoration: none;
   color: inherit;
   flex-shrink: 0;
 }
 
 .logo-icon {
-  font-size: 28px;
-  filter: drop-shadow(0 2px 4px rgba(37, 99, 235, 0.2));
+  font-size: 30px;
+  filter: drop-shadow(0 2px 6px rgba(66, 133, 244, 0.15));
 }
 
 .logo-text {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 700;
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  background: linear-gradient(135deg, #4285F4 0%, #A78BFA 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -61,15 +62,15 @@ import AppNav from './AppNav.vue'
 
 .slogan {
   font-size: 12px;
-  color: #9ca3af;
+  color: #9CA3AF;
   margin-left: 4px;
-  padding-left: 8px;
-  border-left: 1px solid #e5e7eb;
+  padding-left: 10px;
+  border-left: 1px solid #E5E7EB;
 }
 
 .header-right {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   align-items: center;
   flex-shrink: 0;
 }
@@ -77,13 +78,13 @@ import AppNav from './AppNav.vue'
 .header-action {
   font-size: 20px;
   cursor: pointer;
-  padding: 6px;
-  border-radius: 8px;
-  transition: all 0.2s;
+  padding: 8px;
+  border-radius: 10px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .header-action:hover {
-  background: rgba(37, 99, 235, 0.08);
+  background: rgba(66, 133, 244, 0.08);
   transform: scale(1.1);
 }
 </style>

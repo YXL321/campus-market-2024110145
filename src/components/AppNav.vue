@@ -41,58 +41,64 @@
 <style scoped>
 .app-nav {
   display: flex;
-  gap: 4px;
+  gap: 2px;
   align-items: center;
 }
 
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  color: #4b5563;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  color: #4B5563;
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
-  transition: all 0.2s;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   white-space: nowrap;
 }
 
 .nav-item:hover {
-  background: #f3f4f6;
-  color: #1f2937;
+  background: rgba(66, 133, 244, 0.06);
+  color: #4285F4;
 }
 
 .nav-item.router-link-active {
-  background: #eff6ff;
-  color: #2563eb;
+  background: rgba(66, 133, 244, 0.08);
+  color: #4285F4;
   font-weight: 600;
 }
 
 .nav-icon {
-  font-size: 16px;
+  font-size: 17px;
+  line-height: 1;
 }
 
 .nav-label {
   font-size: 13px;
 }
 
+/* 发布按钮 */
 .publish-btn {
-  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  background: linear-gradient(135deg, #4285F4 0%, #A78BFA 100%);
   color: #fff !important;
-  padding: 8px 16px;
-  border-radius: 20px;
+  padding: 9px 18px;
+  border-radius: 22px;
   font-weight: 600;
+  box-shadow: 0 2px 10px rgba(66, 133, 244, 0.25);
 }
 
 .publish-btn:hover {
-  background: linear-gradient(135deg, #1d4ed8, #4338ca);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(66, 133, 244, 0.35);
   color: #fff !important;
+  background: linear-gradient(135deg, #5290F5 0%, #B49BFA 100%);
 }
 
 .publish-btn.router-link-active {
-  background: linear-gradient(135deg, #1d4ed8, #4338ca);
+  background: linear-gradient(135deg, #3B7DE3 0%, #9B7EF0 100%);
   color: #fff !important;
+  box-shadow: 0 4px 14px rgba(66, 133, 244, 0.3);
 }
 </style>

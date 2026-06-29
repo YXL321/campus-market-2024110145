@@ -23,24 +23,34 @@
 import AppHeader from './AppHeader.vue'
 </script>
 
+<style>
+/* 全局字体 */
+* {
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+</style>
+
 <style scoped>
 .app-layout {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f0f4ff 0%, #f5f0ff 30%, #fff5f0 60%, #f0f8ff 100%);
+  background: linear-gradient(170deg, #F8F9FF 0%, #F5F3FF 30%, #FFF7F0 60%, #F0F6FF 100%);
   background-attachment: fixed;
   display: flex;
   flex-direction: column;
   position: relative;
 }
 
+/* 柔和光晕装饰 */
 .app-layout::before {
   content: '';
   position: fixed;
-  top: -200px;
-  right: -200px;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.06) 0%, transparent 70%);
+  top: -250px;
+  right: -180px;
+  width: 640px;
+  height: 640px;
+  background: radial-gradient(circle, rgba(66, 133, 244, 0.04) 0%, transparent 65%);
   border-radius: 50%;
   pointer-events: none;
   z-index: 0;
@@ -49,11 +59,11 @@ import AppHeader from './AppHeader.vue'
 .app-layout::after {
   content: '';
   position: fixed;
-  bottom: -150px;
-  left: -150px;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.05) 0%, transparent 70%);
+  bottom: -180px;
+  left: -120px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(167, 139, 250, 0.04) 0%, transparent 65%);
   border-radius: 50%;
   pointer-events: none;
   z-index: 0;
@@ -63,18 +73,19 @@ import AppHeader from './AppHeader.vue'
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
-  padding: 24px;
+  padding: 28px 32px;
   flex: 1;
   position: relative;
   z-index: 1;
 }
 
 .app-footer {
-  border-top: 1px solid rgba(229, 231, 235, 0.6);
-  background: rgba(255, 255, 255, 0.7);
+  border-top: 1px solid rgba(229, 231, 235, 0.5);
+  background: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(12px);
-  padding: 16px 32px;
-  margin-top: 48px;
+  -webkit-backdrop-filter: blur(12px);
+  padding: 18px 32px;
+  margin-top: 56px;
   position: relative;
   z-index: 1;
 }
@@ -86,21 +97,21 @@ import AppHeader from './AppHeader.vue'
   justify-content: space-between;
   align-items: center;
   font-size: 13px;
-  color: #9ca3af;
+  color: #9CA3AF;
 }
 
 .footer-links {
   display: flex;
-  gap: 20px;
+  gap: 24px;
 }
 
 .footer-links a {
-  color: #9ca3af;
+  color: #9CA3AF;
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .footer-links a:hover {
-  color: #6b7280;
+  color: #4285F4;
 }
 </style>

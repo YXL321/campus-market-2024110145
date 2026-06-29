@@ -1,5 +1,5 @@
 <template>
-  <main class="page lost-page">
+  <main class="page">
     <!-- 页面头部 -->
     <div class="page-hero">
       <div class="hero-bg"></div>
@@ -125,54 +125,54 @@ function statusLabel(s: string): string {
 .page { padding: 0; }
 
 .page-hero {
-  position: relative; padding: 40px 32px; border-radius: 16px; margin-bottom: 24px; overflow: hidden;
+  position: relative; padding: 42px 36px; border-radius: 18px; margin-bottom: 28px; overflow: hidden;
 }
 .hero-bg {
   position: absolute; inset: 0;
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #ea580c 100%);
-  opacity: 0.06; border-radius: 16px;
+  background: linear-gradient(135deg, rgba(251,146,60,0.07) 0%, rgba(239,68,68,0.04) 100%);
+  border-radius: 18px;
 }
 .hero-content { position: relative; text-align: center; }
 .hero-content h1 {
-  font-size: 30px; margin-bottom: 6px;
-  background: linear-gradient(135deg, #d97706, #ea580c);
+  font-size: 30px; margin-bottom: 6px; font-weight: 800;
+  background: linear-gradient(135deg, #FB923C, #F97316);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
 }
-.hero-content p { color: #6b7280; font-size: 15px; }
+.hero-content p { color: #6B7280; font-size: 15px; }
 
 .tabs {
-  display: flex; gap: 0; margin-bottom: 24px; border-radius: 10px; overflow: hidden;
-  border: 1px solid rgba(229,231,235,0.8);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  display: flex; gap: 0; margin-bottom: 24px; border-radius: 12px; overflow: hidden;
+  border: 1px solid #F3F4F6; background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
 }
 .tab {
-  flex: 1; text-align: center; padding: 13px; font-size: 15px; font-weight: 600;
-  background: rgba(255,255,255,0.8); cursor: pointer; transition: all 0.2s;
+  flex: 1; text-align: center; padding: 14px; font-size: 15px; font-weight: 600;
+  background: #FFFFFF; cursor: pointer; transition: all 0.25s;
 }
-.tab:hover { background: #fef3c7; }
-.tab.active { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+.tab:hover { background: #FFF7ED; }
+.tab.active { background: linear-gradient(135deg, #FB923C, #F97316); color: #fff; }
 
 .lost-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 
-.lost-footer-row { display: flex; justify-content: space-between; font-size: 13px; color: #374151; align-items: center; }
-.reward { color: #f59e0b; font-weight: 600; }
-.no-reward { color: #9ca3af; font-size: 12px; }
+.lost-footer-row { display: flex; justify-content: space-between; font-size: 13px; color: #4B5563; align-items: center; }
+.reward { color: #FB923C; font-weight: 600; }
+.no-reward { color: #9CA3AF; font-size: 12px; }
 
 .modal-subtitle { text-align: center; font-size: 13px; font-weight: 600; margin: 4px 0 0; }
-.type-lost { color: #dc2626; }
-.type-found { color: #059669; }
+.type-lost { color: #EF4444; }
+.type-found { color: #34D399; }
 
 .meta-item { display: flex; flex-direction: column; gap: 2px; }
-.meta-label { font-size: 11px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
-.meta-value { font-size: 14px; color: #1f2937; font-weight: 600; }
-.reward-highlight { color: #f59e0b; }
+.meta-label { font-size: 11px; color: #9CA3AF; font-weight: 600; letter-spacing: 0.3px; }
+.meta-value { font-size: 14px; color: #1F2937; font-weight: 600; }
+.reward-highlight { color: #FB923C; }
 
-.status-badge { display: inline-block; padding: 2px 10px; border-radius: 6px; font-size: 13px; }
-.badge-open { background: #d1fae5; color: #059669; }
-.badge-closed { background: #f3f4f6; color: #6b7280; }
+.status-badge { display: inline-block; padding: 2px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+.badge-open { background: rgba(52,211,153,0.1); color: #34D399; }
+.badge-closed { background: #F3F4F6; color: #9CA3AF; }
 
-.btn-primary { padding: 10px 24px; border-radius: 10px; border: none; background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(245,158,11,0.3); }
-.btn-secondary { padding: 10px 24px; border-radius: 10px; border: 1px solid #e5e7eb; background: #fff; color: #374151; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-.btn-secondary:hover { background: #f3f4f6; }
+.btn-primary { padding: 10px 24px; border-radius: 10px; border: none; background: linear-gradient(135deg, #FB923C, #F97316); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.25s; box-shadow: 0 2px 10px rgba(251,146,60,0.2); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(251,146,60,0.3); }
+.btn-secondary { padding: 10px 24px; border-radius: 10px; border: 1px solid #E5E7EB; background: #FFFFFF; color: #4B5563; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.btn-secondary:hover { background: #F3F4F6; }
 </style>

@@ -60,16 +60,17 @@ const statusText = computed(() => {
 
 <style scoped>
 .item-card {
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  border-radius: 14px;
-  padding: 20px;
+  background: #FFFFFF;
+  border: 1px solid #F3F4F6;
+  border-radius: 12px;
+  padding: 22px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
   display: flex;
   flex-direction: column;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
 }
 
 .card-accent {
@@ -78,15 +79,15 @@ const statusText = computed(() => {
   left: 0;
   width: 100%;
   height: 3px;
-  background: linear-gradient(90deg, #2563eb, #7c3aed, #f59e0b);
+  background: linear-gradient(90deg, #4285F4, #A78BFA, #FB923C);
   opacity: 0;
   transition: opacity 0.3s;
 }
 
 .item-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(37, 99, 235, 0.1);
-  border-color: #c7d2fe;
+  box-shadow: 0 10px 32px rgba(66, 133, 244, 0.1);
+  border-color: #E5E7EB;
 }
 
 .item-card:hover .card-accent {
@@ -107,46 +108,49 @@ const statusText = computed(() => {
 
 .card-tag {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 3px 10px;
-  border-radius: 20px;
-  background: #eff6ff;
-  color: #2563eb;
+  border-radius: 6px;
+  background: rgba(66, 133, 244, 0.08);
+  color: #4285F4;
+  letter-spacing: 0.3px;
 }
 
 .card-status {
   font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
   font-weight: 600;
 }
 
 .status-open {
-  background: #d1fae5;
-  color: #059669;
+  background: rgba(52, 211, 153, 0.1);
+  color: #34D399;
 }
 .status-closed {
-  background: #f3f4f6;
-  color: #6b7280;
+  background: #F3F4F6;
+  color: #9CA3AF;
 }
 .status-done {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: rgba(66, 133, 244, 0.08);
+  color: #4285F4;
 }
 .status-assigned {
-  background: #fef3c7;
-  color: #d97706;
+  background: rgba(251, 146, 60, 0.1);
+  color: #FB923C;
 }
 
 .card-title {
   font-size: 16px;
-  margin-bottom: 8px;
-  color: #1f2937;
+  margin-bottom: 6px;
+  color: #1F2937;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .card-desc {
   font-size: 13px;
-  color: #6b7280;
+  color: #6B7280;
   line-height: 1.6;
   margin-bottom: 12px;
   flex: 1;
@@ -158,21 +162,22 @@ const statusText = computed(() => {
 
 .card-info {
   font-size: 12px;
-  color: #9ca3af;
+  color: #9CA3AF;
   margin-bottom: 10px;
   display: flex;
   justify-content: space-between;
+  gap: 4px;
 }
 
 .card-footer {
   padding-top: 12px;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid #F3F4F6;
 }
 
 .card-hint {
   text-align: center;
   font-size: 12px;
-  color: #2563eb;
+  color: #4285F4;
   margin-top: 10px;
   opacity: 0;
   transform: translateY(-4px);
