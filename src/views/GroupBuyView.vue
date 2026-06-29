@@ -14,38 +14,49 @@
       <span class="tab">🏀 运动约伴</span>
     </div>
 
-    <div class="group-grid">
-      <div class="group-card" v-for="item in groupItems" :key="item.id">
-        <div class="card-top">
-          <span class="group-tag" :class="item.tagColor">{{ item.tag }}</span>
-          <span class="group-count">👥 {{ item.joined }}/{{ item.needed }}人</span>
-        </div>
-        <h3>{{ item.title }}</h3>
-        <p class="group-desc">{{ item.desc }}</p>
-        <div class="progress-bar">
-          <div class="progress-fill" :style="{ width: (item.joined / item.needed * 100) + '%' }"></div>
-        </div>
-        <div class="group-footer">
-          <span class="deadline">⏰ {{ item.deadline }}</span>
-          <span class="price" v-if="item.price">¥{{ item.price }}/人</span>
-          <span class="price free" v-else>免费</span>
-        </div>
-      </div>
+    <!-- 拼单列表 -->
+    <EmptyState v-if="groupBuys.length === 0" icon="🤝" title="暂无拼单" description="还没有拼单活动，快来发起一个吧~" />
+
+    <div v-else class="group-grid">
+      <ItemCard
+        v-for="item in groupBuys"
+        :key="item.id"
+        :title="item.title"
+        :description="item.description"
+        :tag="item.type"
+        :status="item.status"
+      >
+        <template #info>
+          <span>📍 {{ item.location }}</span>
+          <span>👤 {{ item.publisher }}</span>
+          <span>👥 {{ item.currentCount }}/{{ item.targetCount }}人</span>
+        </template>
+        <template #footer>
+          <div class="progress-bar">
+            <div class="progress-fill" :style="{ width: (item.currentCount / item.targetCount * 100) + '%' }"></div>
+          </div>
+          <div class="group-footer-row">
+            <span class="deadline">⏰ {{ item.deadline }}</span>
+            <span class="price" v-if="item.price > 0">¥{{ item.price }}/人</span>
+            <span class="price free" v-else>免费</span>
+          </div>
+        </template>
+      </ItemCard>
     </div>
   </main>
 </template>
 
 <script setup lang="ts">
-const groupItems = [
-  { id: 1, tag: '拼单', tagColor: 'green', title: 'A4打印纸 5包拼团', desc: '比单独买便宜30%，宿舍一起囤', joined: 3, needed: 5, deadline: '今晚截止', price: 18 },
-  { id: 2, tag: '开黑', tagColor: 'purple', title: '王者荣耀五排车队', desc: '缺射手和辅助，钻石段位，心态好', joined: 3, needed: 5, deadline: '随时', price: 0 },
-  { id: 3, tag: '学习', tagColor: 'blue', title: '考研搭子 图书馆每日打卡', desc: '互相监督，早起占座，资源共享', joined: 2, needed: 4, deadline: '长期有效', price: 0 },
-  { id: 4, tag: '拼单', tagColor: 'green', title: '水果拼单 草莓+车厘子', desc: '批发市场直购，5斤起拼，新鲜便宜', joined: 4, needed: 6, deadline: '本周五', price: 35 },
-  { id: 5, tag: '运动', tagColor: 'orange', title: '羽毛球双打约伴', desc: '每周三/五晚上体育馆，自带拍子', joined: 2, needed: 4, deadline: '长期', price: 0 },
-  { id: 6, tag: '拼单', tagColor: 'green', title: '洗衣液+柔顺剂组合', desc: '大促囤货，宿舍楼一起拼超划算', joined: 5, needed: 8, deadline: '还剩2天', price: 22 },
-  { id: 7, tag: '开黑', tagColor: 'purple', title: 'LOL灵活组排', desc: '一区艾欧尼亚，白银黄金段，娱乐为主', joined: 4, needed: 5, deadline: '今晚8点', price: 0 },
-  { id: 8, tag: '学习', tagColor: 'blue', title: '四六级冲刺小组', desc: '刷真题+互相批改作文，目标550+', joined: 3, needed: 6, deadline: '考前30天', price: 0 },
-]
+import { ref, onMounted } from 'vue'
+import { getGroupBuys, type GroupBuy } from '@/api/groupBuy'
+import ItemCard from '@/components/ItemCard.vue'
+import EmptyState from '@/components/EmptyState.vue'
+
+const groupBuys = ref<GroupBuy[]>([])
+
+onMounted(async () => {
+  groupBuys.value = await getGroupBuys()
+})
 </script>
 
 <style scoped>
@@ -65,27 +76,12 @@ const groupItems = [
 .group-grid {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
 }
-.group-card {
-  background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
-  padding: 20px; transition: all 0.2s; cursor: pointer;
-}
-.group-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
 
-.card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.group-tag { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
-.group-tag.green { background: #d1fae5; color: #059669; }
-.group-tag.purple { background: #ede9fe; color: #7c3aed; }
-.group-tag.blue { background: #dbeafe; color: #1d4ed8; }
-.group-tag.orange { background: #fef3c7; color: #d97706; }
-.group-count { font-size: 13px; color: #6b7280; font-weight: 600; }
-
-.group-card h3 { font-size: 15px; margin-bottom: 8px; }
-.group-desc { font-size: 13px; color: #6b7280; line-height: 1.5; margin-bottom: 14px; }
-
+/* 进度条 */
 .progress-bar { height: 6px; background: #f3f4f6; border-radius: 3px; margin-bottom: 12px; overflow: hidden; }
 .progress-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #10b981); border-radius: 3px; transition: width 0.5s; }
 
-.group-footer { display: flex; justify-content: space-between; align-items: center; }
+.group-footer-row { display: flex; justify-content: space-between; align-items: center; }
 .deadline { font-size: 12px; color: #9ca3af; }
 .price { font-size: 18px; font-weight: 700; color: #e74c3c; }
 .price.free { font-size: 14px; color: #10b981; }
