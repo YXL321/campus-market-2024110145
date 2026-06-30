@@ -14,6 +14,27 @@ export interface Errand {
   status: 'open' | 'assigned' | 'done'
 }
 
+export interface ErrandForm {
+  title: string
+  taskType: string
+  reward: number
+  pickupLocation: string
+  deliveryLocation: string
+  deadline: string
+  description: string
+  urgency: 'urgent' | 'normal' | 'low'
+}
+
 export function getErrands(): Promise<Errand[]> {
   return http.get('/errands').then((res) => res.data)
+}
+
+export function createErrand(data: ErrandForm): Promise<Errand> {
+  return http
+    .post('/errands', {
+      ...data,
+      publisher: '当前用户',
+      status: 'open',
+    })
+    .then((res) => res.data)
 }

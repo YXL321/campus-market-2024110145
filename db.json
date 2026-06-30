@@ -1,7 +1,7 @@
 {
   "trades": [
     {
-      "id": 1,
+      "id": "1",
       "title": "高等数学（第七版）同济大学",
       "price": 25,
       "category": "教材教辅",
@@ -14,7 +14,7 @@
       "status": "open"
     },
     {
-      "id": 2,
+      "id": "2",
       "title": "Cherry MX 机械键盘 红轴",
       "price": 150,
       "category": "数码电子",
@@ -27,7 +27,7 @@
       "status": "open"
     },
     {
-      "id": 3,
+      "id": "3",
       "title": "二手山地自行车 26寸21速",
       "price": 300,
       "category": "出行工具",
@@ -40,7 +40,7 @@
       "status": "open"
     },
     {
-      "id": 4,
+      "id": "4",
       "title": "LED 护眼台灯 USB充电",
       "price": 45,
       "category": "生活用品",
@@ -53,7 +53,7 @@
       "status": "open"
     },
     {
-      "id": 5,
+      "id": "5",
       "title": "考研英语真题全套 2025版",
       "price": 35,
       "category": "教材教辅",
@@ -66,7 +66,7 @@
       "status": "open"
     },
     {
-      "id": 6,
+      "id": "6",
       "title": "AirPods Pro 二代 在保",
       "price": 850,
       "category": "数码电子",
@@ -79,7 +79,7 @@
       "status": "done"
     },
     {
-      "id": 7,
+      "id": "7",
       "title": "人体工学椅 宿舍用",
       "price": 200,
       "category": "生活用品",
@@ -92,7 +92,7 @@
       "status": "closed"
     },
     {
-      "id": 8,
+      "id": "8",
       "title": "佳能 200D II 单反相机",
       "price": 2800,
       "category": "数码电子",
@@ -103,11 +103,24 @@
       "image": "",
       "description": "入门神机，快门约5000次，送相机包",
       "status": "open"
+    },
+    {
+      "title": "������Ʒ - Day4��֤",
+      "price": 99,
+      "category": "�������",
+      "condition": "ȫ��",
+      "seller": "��ǰ�û�",
+      "publishTime": "2026-06-30 10:00",
+      "location": "��У��",
+      "image": "",
+      "description": "����һ��ͨ��API�����ύ�Ķ�����Ʒ",
+      "status": "open",
+      "id": "JLprlEyqoY0"
     }
   ],
   "lostFounds": [
     {
-      "id": 1,
+      "id": "1",
       "type": "lost",
       "title": "黑色皮质钱包",
       "itemName": "钱包",
@@ -119,7 +132,7 @@
       "status": "open"
     },
     {
-      "id": 2,
+      "id": "2",
       "type": "found",
       "title": "校园卡一张",
       "itemName": "校园卡",
@@ -131,7 +144,7 @@
       "status": "open"
     },
     {
-      "id": 3,
+      "id": "3",
       "type": "lost",
       "title": "银色蓝牙耳机仓（AirPods）",
       "itemName": "蓝牙耳机仓",
@@ -143,7 +156,7 @@
       "status": "open"
     },
     {
-      "id": 4,
+      "id": "4",
       "type": "found",
       "title": "钥匙串（3把钥匙+U盘）",
       "itemName": "钥匙串",
@@ -155,7 +168,7 @@
       "status": "open"
     },
     {
-      "id": 5,
+      "id": "5",
       "type": "lost",
       "title": "灰色双肩包（含笔记本）",
       "itemName": "双肩包",
@@ -167,7 +180,7 @@
       "status": "open"
     },
     {
-      "id": 6,
+      "id": "6",
       "type": "found",
       "title": "膳魔师保温杯 黑色",
       "itemName": "保温杯",
@@ -179,7 +192,7 @@
       "status": "closed"
     },
     {
-      "id": 7,
+      "id": "7",
       "type": "lost",
       "title": "校园一卡通",
       "itemName": "校园卡",
@@ -189,11 +202,23 @@
       "description": "可能在行政楼到图书馆的路上丢失，卡号尾号3342",
       "reward": 20,
       "status": "closed"
+    },
+    {
+      "title": "����ʧ��",
+      "type": "lost",
+      "itemName": "������Ʒ",
+      "location": "��У��",
+      "contact": "����",
+      "description": "����������������ʮ�������ϰ�",
+      "reward": 0,
+      "time": "2026-06-30",
+      "status": "open",
+      "id": "7NSlx0jfQBo"
     }
   ],
   "groupBuys": [
     {
-      "id": 1,
+      "id": "1",
       "type": "拼单",
       "title": "A4打印纸 5包拼团",
       "targetCount": 5,
@@ -206,7 +231,7 @@
       "status": "open"
     },
     {
-      "id": 2,
+      "id": "2",
       "type": "开黑",
       "title": "王者荣耀五排车队 缺射手辅助",
       "targetCount": 5,
@@ -219,7 +244,7 @@
       "status": "open"
     },
     {
-      "id": 3,
+      "id": "3",
       "type": "学习",
       "title": "考研搭子 图书馆每日打卡",
       "targetCount": 4,
@@ -232,7 +257,7 @@
       "status": "open"
     },
     {
-      "id": 4,
+      "id": "4",
       "type": "拼单",
       "title": "水果拼单 草莓+车厘子",
       "targetCount": 6,
@@ -245,7 +270,7 @@
       "status": "open"
     },
     {
-      "id": 5,
+      "id": "5",
       "type": "运动",
       "title": "羽毛球双打约伴",
       "targetCount": 4,
@@ -258,7 +283,7 @@
       "status": "open"
     },
     {
-      "id": 6,
+      "id": "6",
       "type": "拼单",
       "title": "洗衣液+柔顺剂组合",
       "targetCount": 8,
@@ -271,7 +296,7 @@
       "status": "open"
     },
     {
-      "id": 7,
+      "id": "7",
       "type": "开黑",
       "title": "LOL灵活组排 一区艾欧尼亚",
       "targetCount": 5,
@@ -284,7 +309,7 @@
       "status": "done"
     },
     {
-      "id": 8,
+      "id": "8",
       "type": "学习",
       "title": "四六级冲刺小组",
       "targetCount": 6,
@@ -295,11 +320,24 @@
       "description": "刷真题+互相批改作文+听力练习，目标550+",
       "price": 0,
       "status": "open"
+    },
+    {
+      "title": "����ƴ��",
+      "type": "ƴ��",
+      "targetCount": 3,
+      "currentCount": 1,
+      "deadline": "2026-07-01",
+      "location": "��У��",
+      "publisher": "��ǰ�û�",
+      "description": "����������������ʮ����������",
+      "price": 10,
+      "status": "open",
+      "id": "MMSU34KxVK8"
     }
   ],
   "errands": [
     {
-      "id": 1,
+      "id": "1",
       "taskType": "代取快递",
       "title": "代取快递 北门菜鸟驿站",
       "reward": 8,
@@ -312,7 +350,7 @@
       "status": "open"
     },
     {
-      "id": 2,
+      "id": "2",
       "taskType": "代买",
       "title": "代买早餐 二食堂",
       "reward": 5,
@@ -325,7 +363,7 @@
       "status": "open"
     },
     {
-      "id": 3,
+      "id": "3",
       "taskType": "代办",
       "title": "帮忙交材料到教务处",
       "reward": 10,
@@ -338,7 +376,7 @@
       "status": "assigned"
     },
     {
-      "id": 4,
+      "id": "4",
       "taskType": "代还",
       "title": "图书馆还书代跑",
       "reward": 5,
@@ -351,7 +389,7 @@
       "status": "open"
     },
     {
-      "id": 5,
+      "id": "5",
       "taskType": "代买",
       "title": "校医院代买药",
       "reward": 12,
@@ -364,7 +402,7 @@
       "status": "open"
     },
     {
-      "id": 6,
+      "id": "6",
       "taskType": "代办",
       "title": "帮忙搬宿舍",
       "reward": 30,
@@ -377,7 +415,7 @@
       "status": "open"
     },
     {
-      "id": 7,
+      "id": "7",
       "taskType": "代取快递",
       "title": "代取快递 南门京东站点",
       "reward": 6,
@@ -389,5 +427,6 @@
       "urgency": "normal",
       "status": "done"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
