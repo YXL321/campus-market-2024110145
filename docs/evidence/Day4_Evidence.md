@@ -4,7 +4,7 @@
 
 今天在 Day3 已完成 Mock 数据建模、JSON Server 接口模拟和列表渲染的基础上，实现了"校园轻集市"的发布功能。具体包括：
 
-- 在已有 API 文件（trade.ts、lostFound.ts、groupBuy.ts、errand.ts）中确认了 POST 新增方法（createTrade、createLostFound、createGroupBuy、createErrand），每个方法向对应的 JSON Server 数据集合提交数据，自动补充发布人、发布时间、初始状态等字段。
+- 在已有 API 文件（trade.ts、lostFound.ts、groupBuy.ts、errand.ts）中确认了 POST 新增方法（createTrade、createLostFound、createGroupBuy、createErrand），每个方法向对应的JSON Server数据集合提交数据，自动补充发布人、发布时间、初始状态等字段。
 - 创建了 FormField.vue 通用表单项组件，通过 props 接收 label、required、error，通过 slot 插槽放置表单控件，统一了表单项的标题、必填标识（红色星号）和错误提示的展示方式。
 - 完整重写了 PublishView.vue 发布页面，实现了类型切换表单：用户选择"二手商品 / 失物招领 / 拼单搭子 / 跑腿委托"后，页面动态展示对应业务类型的专属字段，并隐藏不相关的字段。
 - 实现了基础表单校验：对标题（必填、长度 2-50 字符）、描述（必填、至少 10 字符）、校区（必选）等通用字段进行校验；对每类业务的专属字段（如价格不为负数、目标人数至少 2 人、酬劳必须大于 0 等）分别编写了校验规则。
