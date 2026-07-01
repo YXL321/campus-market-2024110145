@@ -94,15 +94,17 @@
               v-for="item in favoriteStore.items"
               :key="item.type + '-' + item.id"
               class="fav-item"
+              @click="goToTypePage(item.type)"
             >
               <span class="fav-type-icon">{{ typeIcon(item.type) }}</span>
               <div class="fav-info">
                 <span class="fav-title">{{ item.title }}</span>
                 <span class="fav-meta">{{ typeLabel(item.type) }} · {{ item.addedAt }}</span>
               </div>
+              <span class="fav-arrow">→</span>
               <button
                 class="fav-remove-btn"
-                @click="favoriteStore.removeFavorite(item.type, item.id)"
+                @click.stop="favoriteStore.removeFavorite(item.type, item.id)"
                 title="取消收藏"
               >
                 ❌
@@ -111,30 +113,36 @@
           </div>
         </div>
 
-        <!-- 我的发布（基础统计） -->
+        <!-- 我的发布（真实数据筛选） -->
         <div class="content-section">
-          <h3>📦 我的发布</h3>
-          <p class="section-desc">
-            发布人显示为「{{ userStore.username }}」的信息将出现在对应列表中。
-            前往对应页面查看全部发布内容。
-          </p>
-          <div class="publish-links">
-            <RouterLink to="/trade" class="publish-link">
-              🛒 二手交易
-              <span class="link-hint">查看我的商品 →</span>
-            </RouterLink>
-            <RouterLink to="/lost-found" class="publish-link">
-              🔍 失物招领
-              <span class="link-hint">查看我的启事 →</span>
-            </RouterLink>
-            <RouterLink to="/group-buy" class="publish-link">
-              🤝 拼单搭子
-              <span class="link-hint">查看我的拼单 →</span>
-            </RouterLink>
-            <RouterLink to="/errand" class="publish-link">
-              🏃 跑腿委托
-              <span class="link-hint">查看我的委托 →</span>
-            </RouterLink>
+          <h3>
+            📦 我的发布
+            <span class="section-count">{{ myPublishes.length }} 条</span>
+          </h3>
+
+          <div v-if="loadingPublishes" class="loading-hint">
+            <span>⏳ 加载中...</span>
+          </div>
+
+          <div v-else-if="myPublishes.length === 0" class="empty-hint">
+            <span>📭</span>
+            <p>还没有发布过信息，快去发布第一条吧~</p>
+          </div>
+
+          <div v-else class="publish-list">
+            <div
+              v-for="pub in myPublishes"
+              :key="pub._type + '-' + pub.id"
+              class="publish-item"
+              @click="goToTypePage(pub._type)"
+            >
+              <span class="pub-type-icon">{{ pub._icon }}</span>
+              <div class="pub-info">
+                <span class="pub-title">{{ pub.title }}</span>
+                <span class="pub-meta">{{ pub._typeLabel }}</span>
+              </div>
+              <span class="pub-arrow">查看 →</span>
+            </div>
           </div>
         </div>
 
@@ -183,10 +191,16 @@
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { reactive, ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { useFavoriteStore, type FavoriteItem } from '@/stores/favorite'
+import { getTrades } from '@/api/trade'
+import { getLostFounds } from '@/api/lostFound'
+import { getGroupBuys } from '@/api/groupBuy'
+import { getErrands } from '@/api/errand'
 
+const router = useRouter()
 const userStore = useUserStore()
 const favoriteStore = useFavoriteStore()
 
@@ -215,6 +229,102 @@ function saveProfile() {
     profileSaved.value = false
     showEdit.value = false
   }, 1500)
+}
+
+// ===== 我的发布（真实数据筛选） =====
+interface MyPublish {
+  _type: FavoriteItem['type']
+  _icon: string
+  _typeLabel: string
+  id: number | string
+  title: string
+}
+
+const myPublishes = ref<MyPublish[]>([])
+const loadingPublishes = ref(false)
+
+onMounted(async () => {
+  loadingPublishes.value = true
+  try {
+    const [trades, lostFounds, groupBuys, errands] = await Promise.all([
+      getTrades(),
+      getLostFounds(),
+      getGroupBuys(),
+      getErrands(),
+    ])
+
+    const username = userStore.username
+    const results: MyPublish[] = []
+
+    // 筛选二手交易
+    trades
+      .filter((t) => t.seller === username)
+      .forEach((t) =>
+        results.push({
+          _type: 'trade',
+          _icon: '🛒',
+          _typeLabel: '二手交易',
+          id: t.id,
+          title: t.title,
+        }),
+      )
+
+    // 筛选拼单搭子
+    groupBuys
+      .filter((g) => g.publisher === username)
+      .forEach((g) =>
+        results.push({
+          _type: 'groupBuy',
+          _icon: '🤝',
+          _typeLabel: '拼单搭子',
+          id: g.id,
+          title: g.title,
+        }),
+      )
+
+    // 筛选跑腿委托
+    errands
+      .filter((e) => e.publisher === username)
+      .forEach((e) =>
+        results.push({
+          _type: 'errand',
+          _icon: '🏃',
+          _typeLabel: '跑腿委托',
+          id: e.id,
+          title: e.title,
+        }),
+      )
+
+    // 失物招领使用 contact 字段匹配（没有明确的 publisher）
+    lostFounds
+      .filter((l) => l.contact && l.contact.includes(username))
+      .forEach((l) =>
+        results.push({
+          _type: 'lostFound',
+          _icon: '🔍',
+          _typeLabel: '失物招领',
+          id: l.id,
+          title: l.title,
+        }),
+      )
+
+    myPublishes.value = results
+  } catch (err) {
+    console.error('加载我的发布失败:', err)
+  } finally {
+    loadingPublishes.value = false
+  }
+})
+
+// ===== 页面跳转 =====
+function goToTypePage(type: FavoriteItem['type']) {
+  const map: Record<string, string> = {
+    trade: '/trade',
+    lostFound: '/lost-found',
+    groupBuy: '/group-buy',
+    errand: '/errand',
+  }
+  router.push(map[type] || '/')
 }
 
 // ===== 工具函数 =====
@@ -365,8 +475,9 @@ function typeLabel(type: FavoriteItem['type']): string {
 .fav-item {
   display: flex; align-items: center; gap: 12px; padding: 12px 16px;
   border: 1px solid #F3F4F6; border-radius: 10px; transition: all 0.2s;
+  cursor: pointer;
 }
-.fav-item:hover { border-color: #E5E7EB; background: #FAFAFA; }
+.fav-item:hover { border-color: #4285F4; background: rgba(66,133,244,0.03); }
 .fav-type-icon { font-size: 24px; flex-shrink: 0; }
 .fav-info { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .fav-title {
@@ -374,22 +485,32 @@ function typeLabel(type: FavoriteItem['type']): string {
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .fav-meta { font-size: 12px; color: #9CA3AF; }
+.fav-arrow { font-size: 16px; color: #9CA3AF; flex-shrink: 0; }
 .fav-remove-btn {
   background: none; border: 1px solid transparent; border-radius: 8px;
   padding: 6px 10px; cursor: pointer; font-size: 14px; transition: all 0.2s;
 }
 .fav-remove-btn:hover { background: rgba(239,68,68,0.06); border-color: #FCA5A5; }
 
-/* ===== 发布链接 ===== */
-.publish-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.publish-link {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 14px 16px; border: 1px solid #F3F4F6; border-radius: 10px;
-  text-decoration: none; font-size: 14px; font-weight: 600; color: #374151;
-  transition: all 0.2s;
+/* ===== 我的发布列表 ===== */
+.publish-list { display: flex; flex-direction: column; gap: 8px; }
+.publish-item {
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  border: 1px solid #F3F4F6; border-radius: 10px; transition: all 0.2s;
+  cursor: pointer;
 }
-.publish-link:hover { border-color: #4285F4; background: rgba(66,133,244,0.03); }
-.link-hint { font-size: 12px; color: #9CA3AF; font-weight: 400; }
+.publish-item:hover { border-color: #4285F4; background: rgba(66,133,244,0.03); }
+.pub-type-icon { font-size: 24px; flex-shrink: 0; }
+.pub-info { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pub-title {
+  font-size: 14px; font-weight: 600; color: #1F2937;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pub-meta { font-size: 12px; color: #9CA3AF; }
+.pub-arrow { font-size: 13px; color: #4285F4; font-weight: 500; flex-shrink: 0; }
+.loading-hint {
+  text-align: center; padding: 24px; color: #9CA3AF; font-size: 14px;
+}
 
 /* ===== 账号信息 ===== */
 .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }

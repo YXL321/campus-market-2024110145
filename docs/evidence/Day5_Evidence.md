@@ -9,8 +9,9 @@
 - 更新了 AppHeader.vue 导航栏，将原本的静态图标改为从 userStore 读取用户头像和用户名，并链接到个人中心页面，实现了导航栏与用户状态的数据绑定。
 - 更新了 PublishView.vue 发布页面，发布人字段从固定的 `'当前用户'` 改为动态读取 `userStore.username`，API 调用时传递当前用户名。修改了 trade.ts、groupBuy.ts、errand.ts 的 create 函数，接受可选的 publisher/seller 参数。
 - 在 TradeView、LostFoundView、GroupBuyView、ErrandView 四个列表页面的 ItemCard 卡片 footer 中统一添加了收藏按钮（❤️/🤍），点击可切换收藏状态，收藏状态由 favoriteStore 统一管理。
-- 完整重写了 UserCenterView.vue 用户中心页面，整合了两个 Store 的数据：左侧展示用户资料卡片（头像、昵称、学校、收藏统计），右侧提供可编辑的个人资料面板、收藏列表展示（按收藏时间排序，支持单项取消收藏）、"我的发布"跳转入口和账号信息摘要。
-- 通过了 TypeScript 类型检查和 Vite 生产构建验证（131 modules，535ms）。
+- 完整重写了 UserCenterView.vue 用户中心页面，整合了两个 Store 的数据：左侧展示用户资料卡片（头像、昵称、学校、收藏统计），右侧提供可编辑的个人资料面板、收藏列表展示（收藏项可点击跳转到对应列表页）、真实的"我的发布"列表（通过 API 拉取全量数据并按 publisher 筛选当前用户的发布记录）、账号信息摘要。
+- 重写了 HomeView.vue 首页，将"最新发布"区域从静态写死的数据改为通过 API 拉取四类业务的真实数据，使用 ItemCard 组件渲染，支持点击查看详情弹窗（DetailModal，适配不同类型展示不同字段）、收藏操作，实现了首页与列表页/用户中心的数据联动。
+- 通过了 TypeScript 类型检查和 Vite 生产构建验证（131 modules，608ms）。
 
 ## 2. 状态管理设计说明
 
