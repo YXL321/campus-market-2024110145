@@ -116,6 +116,19 @@
       "description": "����һ��ͨ��API�����ύ�Ķ�����Ʒ",
       "status": "open",
       "id": "JLprlEyqoY0"
+    },
+    {
+      "title": "计算机操作系统",
+      "category": "学习资料",
+      "price": 48,
+      "condition": "九五新",
+      "location": "主校区",
+      "description": "只用过一学期，有笔记",
+      "seller": "校园用户",
+      "publishTime": "2026-07-01 09:31",
+      "image": "",
+      "status": "open",
+      "id": "iapGvjJD-tE"
     }
   ],
   "lostFounds": [

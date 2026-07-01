@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 
 export interface FavoriteItem {
   type: 'trade' | 'lostFound' | 'groupBuy' | 'errand'
@@ -8,9 +8,41 @@ export interface FavoriteItem {
   addedAt: string
 }
 
+const STORAGE_KEY = 'campus-market-favorites'
+
+/** 从 localStorage 读取收藏数据 */
+function loadFromStorage(): FavoriteItem[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (raw) {
+      const parsed = JSON.parse(raw)
+      if (Array.isArray(parsed)) return parsed
+    }
+  } catch {
+    // 数据损坏则丢弃
+  }
+  return []
+}
+
+/** 保存收藏数据到 localStorage */
+function saveToStorage(items: FavoriteItem[]) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
+  } catch {
+    // localStorage 满或其他异常，静默忽略
+  }
+}
+
 export const useFavoriteStore = defineStore('favorite', () => {
-  // ===== 状态：收藏列表（前端内存，刷新丢失） =====
-  const items = ref<FavoriteItem[]>([])
+  // ===== 状态：收藏列表（localStorage 持久化） =====
+  const items = ref<FavoriteItem[]>(loadFromStorage())
+
+  // ===== 自动持久化：items 变化时写入 localStorage =====
+  watch(
+    items,
+    (val) => saveToStorage(val),
+    { deep: true },
+  )
 
   // ===== Getters =====
   const count = computed(() => items.value.length)
