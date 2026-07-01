@@ -29,11 +29,11 @@ export function getErrands(): Promise<Errand[]> {
   return http.get('/errands').then((res) => res.data)
 }
 
-export function createErrand(data: ErrandForm): Promise<Errand> {
+export function createErrand(data: ErrandForm, publisherName?: string): Promise<Errand> {
   return http
     .post('/errands', {
       ...data,
-      publisher: '当前用户',
+      publisher: publisherName || '当前用户',
       status: 'open',
     })
     .then((res) => res.data)

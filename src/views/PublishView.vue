@@ -243,7 +243,7 @@
 
         <!-- ===== 提示信息 ===== -->
         <div class="form-hint">
-          <span>💡 发布人将显示为「当前用户」，后续版本将支持真实登录</span>
+          <span>💡 发布人将显示为「{{ userStore.username }}」，可在个人中心修改</span>
         </div>
 
         <!-- ===== 提交 & 重置按钮 ===== -->
@@ -269,9 +269,11 @@ import { createTrade, type TradeForm } from '@/api/trade'
 import { createLostFound, type LostFoundForm } from '@/api/lostFound'
 import { createGroupBuy, type GroupBuyForm } from '@/api/groupBuy'
 import { createErrand, type ErrandForm } from '@/api/errand'
+import { useUserStore } from '@/stores/user'
 import FormField from '@/components/FormField.vue'
 
 const router = useRouter()
+const userStore = useUserStore()
 
 // ===== 类型选项 =====
 const typeOptions = [
@@ -492,16 +494,16 @@ async function handleSubmit() {
 
     switch (form.type) {
       case 'trade':
-        await createTrade(payload as TradeForm)
+        await createTrade(payload as TradeForm, userStore.username)
         break
       case 'lostFound':
         await createLostFound(payload as LostFoundForm)
         break
       case 'groupBuy':
-        await createGroupBuy(payload as GroupBuyForm)
+        await createGroupBuy(payload as GroupBuyForm, userStore.username)
         break
       case 'errand':
-        await createErrand(payload as ErrandForm)
+        await createErrand(payload as ErrandForm, userStore.username)
         break
       default:
         throw new Error('未知的发布类型')

@@ -1,71 +1,181 @@
 <template>
   <main class="page">
-    <div class="page-header">
-      <h1>👤 个人中心</h1>
-      <p>管理你的发布、收藏和个人信息</p>
+    <!-- 页面头部 -->
+    <div class="page-hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <h1>👤 个人中心</h1>
+        <p>管理你的资料、收藏和发布信息</p>
+      </div>
     </div>
 
     <div class="user-layout">
-      <!-- 左侧用户卡片 -->
+      <!-- ===== 左侧：用户卡片 ===== -->
       <div class="user-sidebar">
         <div class="user-card">
+          <!-- 头像 -->
           <div class="avatar-section">
-            <div class="avatar">🐱</div>
-            <h2>校园用户</h2>
-            <p class="school">🎓 示范大学 · 计算机科学</p>
-            <p class="join-date">📅 2026年3月加入</p>
+            <div class="avatar">{{ userStore.avatar }}</div>
+            <h2>{{ userStore.displayName }}</h2>
+            <p class="school">{{ userStore.schoolWithGrade }}</p>
+            <p class="join-date">📅 {{ userStore.joinDate }} 加入</p>
           </div>
 
+          <!-- 统计数据 -->
           <div class="stats-grid">
             <div class="stat-item">
-              <span class="stat-num">12</span>
-              <span class="stat-label">已发布</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-num">8</span>
-              <span class="stat-label">已售出</span>
+              <span class="stat-num">{{ favoriteStore.count }}</span>
+              <span class="stat-label">收藏</span>
             </div>
             <div class="stat-item">
               <span class="stat-num">4.8</span>
-              <span class="stat-label">评分</span>
+              <span class="stat-label">信誉分</span>
             </div>
           </div>
 
-          <button class="edit-btn">✏️ 编辑资料</button>
+          <!-- 编辑资料按钮 -->
+          <button class="edit-btn" @click="showEdit = !showEdit">
+            {{ showEdit ? '✅ 完成编辑' : '✏️ 编辑资料' }}
+          </button>
+        </div>
+
+        <!-- 快捷入口 -->
+        <div class="quick-links">
+          <RouterLink to="/publish" class="quick-link">➕ 发布信息</RouterLink>
+          <RouterLink to="/message" class="quick-link">💬 我的消息</RouterLink>
         </div>
       </div>
 
-      <!-- 右侧内容区 -->
+      <!-- ===== 右侧：内容区 ===== -->
       <div class="user-content">
-        <!-- 功能菜单 -->
-        <div class="menu-section">
-          <h3>我的交易</h3>
-          <div class="menu-grid">
-            <div class="menu-item">📦<span>我的发布</span></div>
-            <div class="menu-item">❤️<span>我的收藏</span></div>
-            <div class="menu-item">📋<span>浏览记录</span></div>
-            <div class="menu-item">🤝<span>我的拼单</span></div>
+        <!-- 编辑资料面板 -->
+        <div v-if="showEdit" class="content-section">
+          <h3>✏️ 编辑个人资料</h3>
+          <div class="edit-form">
+            <div class="edit-row">
+              <label>头像</label>
+              <input v-model="editForm.avatar" type="text" placeholder="输入 emoji 头像" maxlength="4" />
+            </div>
+            <div class="edit-row">
+              <label>昵称</label>
+              <input v-model="editForm.nickname" type="text" placeholder="你的昵称" maxlength="20" />
+            </div>
+            <div class="edit-row">
+              <label>学校</label>
+              <input v-model="editForm.school" type="text" placeholder="学校名称" />
+            </div>
+            <div class="edit-row">
+              <label>院系</label>
+              <input v-model="editForm.department" type="text" placeholder="院系/专业" />
+            </div>
+            <div class="edit-row">
+              <label>年级</label>
+              <input v-model="editForm.grade" type="text" placeholder="如：2024级" />
+            </div>
+            <button class="save-profile-btn" @click="saveProfile">💾 保存资料</button>
+            <p v-if="profileSaved" class="save-success">✅ 资料已更新</p>
           </div>
         </div>
 
-        <div class="menu-section">
-          <h3>消息与互动</h3>
-          <div class="menu-grid">
-            <div class="menu-item">💬<span>私信</span></div>
-            <div class="menu-item">🔔<span>系统通知</span></div>
-            <div class="menu-item">👍<span>我的评价</span></div>
-            <div class="menu-item">⭐<span>信誉分</span></div>
+        <!-- 我的收藏 -->
+        <div class="content-section">
+          <h3>
+            ❤️ 我的收藏
+            <span class="section-count">{{ favoriteStore.count }} 项</span>
+          </h3>
+
+          <div v-if="favoriteStore.count === 0" class="empty-hint">
+            <span>还没有收藏任何内容</span>
+            <p>去列表页逛逛，点击 🤍 按钮收藏感兴趣的信息吧~</p>
+          </div>
+
+          <div v-else class="fav-list">
+            <div
+              v-for="item in favoriteStore.items"
+              :key="item.type + '-' + item.id"
+              class="fav-item"
+            >
+              <span class="fav-type-icon">{{ typeIcon(item.type) }}</span>
+              <div class="fav-info">
+                <span class="fav-title">{{ item.title }}</span>
+                <span class="fav-meta">{{ typeLabel(item.type) }} · {{ item.addedAt }}</span>
+              </div>
+              <button
+                class="fav-remove-btn"
+                @click="favoriteStore.removeFavorite(item.type, item.id)"
+                title="取消收藏"
+              >
+                ❌
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="menu-section">
-          <h3>设置</h3>
-          <div class="menu-grid">
-            <div class="menu-item">⚙️<span>账号设置</span></div>
-            <div class="menu-item">🔒<span>隐私管理</span></div>
-            <div class="menu-item">📞<span>联系客服</span></div>
-            <div class="menu-item">❓<span>帮助中心</span></div>
+        <!-- 我的发布（基础统计） -->
+        <div class="content-section">
+          <h3>📦 我的发布</h3>
+          <p class="section-desc">
+            发布人显示为「{{ userStore.username }}」的信息将出现在对应列表中。
+            前往对应页面查看全部发布内容。
+          </p>
+          <div class="publish-links">
+            <RouterLink to="/trade" class="publish-link">
+              🛒 二手交易
+              <span class="link-hint">查看我的商品 →</span>
+            </RouterLink>
+            <RouterLink to="/lost-found" class="publish-link">
+              🔍 失物招领
+              <span class="link-hint">查看我的启事 →</span>
+            </RouterLink>
+            <RouterLink to="/group-buy" class="publish-link">
+              🤝 拼单搭子
+              <span class="link-hint">查看我的拼单 →</span>
+            </RouterLink>
+            <RouterLink to="/errand" class="publish-link">
+              🏃 跑腿委托
+              <span class="link-hint">查看我的委托 →</span>
+            </RouterLink>
           </div>
+        </div>
+
+        <!-- 账号信息 -->
+        <div class="content-section">
+          <h3>🔒 账号信息</h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">用户名</span>
+              <span class="info-value">{{ userStore.username }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">昵称</span>
+              <span class="info-value">{{ userStore.nickname }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">学校</span>
+              <span class="info-value">{{ userStore.school || '未设置' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">院系</span>
+              <span class="info-value">{{ userStore.department || '未设置' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">年级</span>
+              <span class="info-value">{{ userStore.grade || '未设置' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">加入时间</span>
+              <span class="info-value">{{ userStore.joinDate }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">登录状态</span>
+              <span class="info-value status-online">🟢 模拟登录中</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">收藏数量</span>
+              <span class="info-value">{{ favoriteStore.count }} 项</span>
+            </div>
+          </div>
+          <p class="info-hint">💡 当前为模拟用户状态，后续版本将支持真实登录与注册</p>
         </div>
       </div>
     </div>
@@ -73,60 +183,222 @@
 </template>
 
 <script setup lang="ts">
+import { reactive, ref } from 'vue'
+import { useUserStore } from '@/stores/user'
+import { useFavoriteStore, type FavoriteItem } from '@/stores/favorite'
+
+const userStore = useUserStore()
+const favoriteStore = useFavoriteStore()
+
+// ===== 编辑资料 =====
+const showEdit = ref(false)
+const profileSaved = ref(false)
+
+const editForm = reactive({
+  avatar: userStore.avatar,
+  nickname: userStore.nickname,
+  school: userStore.school,
+  department: userStore.department,
+  grade: userStore.grade,
+})
+
+function saveProfile() {
+  userStore.updateProfile({
+    avatar: editForm.avatar || '🐱',
+    nickname: editForm.nickname || userStore.username,
+    school: editForm.school,
+    department: editForm.department,
+    grade: editForm.grade,
+  })
+  profileSaved.value = true
+  setTimeout(() => {
+    profileSaved.value = false
+    showEdit.value = false
+  }, 1500)
+}
+
+// ===== 工具函数 =====
+function typeIcon(type: FavoriteItem['type']): string {
+  const map: Record<string, string> = {
+    trade: '🛒',
+    lostFound: '🔍',
+    groupBuy: '🤝',
+    errand: '🏃',
+  }
+  return map[type] || '📦'
+}
+
+function typeLabel(type: FavoriteItem['type']): string {
+  const map: Record<string, string> = {
+    trade: '二手交易',
+    lostFound: '失物招领',
+    groupBuy: '拼单搭子',
+    errand: '跑腿委托',
+  }
+  return map[type] || type
+}
 </script>
 
 <style scoped>
 .page { padding: 0; }
-.page-header { text-align: center; padding: 32px 0 8px; }
-.page-header h1 { font-size: 28px; margin-bottom: 8px; }
-.page-header p { color: #6b7280; font-size: 15px; }
 
-.user-layout { display: flex; gap: 24px; margin-top: 24px; align-items: flex-start; }
+/* ===== Hero ===== */
+.page-hero {
+  position: relative;
+  padding: 42px 36px;
+  border-radius: 18px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(66,133,244,0.07) 0%, rgba(167,139,250,0.05) 100%);
+  border-radius: 18px;
+}
+.hero-content { position: relative; text-align: center; }
+.hero-content h1 {
+  font-size: 30px;
+  margin-bottom: 6px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #4285F4, #A78BFA);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-content p { color: #6B7280; font-size: 15px; }
 
-/* 左侧卡片 */
-.user-sidebar { width: 280px; flex-shrink: 0; }
+/* ===== 布局 ===== */
+.user-layout { display: flex; gap: 24px; align-items: flex-start; }
+
+/* ===== 左侧卡片 ===== */
+.user-sidebar { width: 280px; flex-shrink: 0; display: flex; flex-direction: column; gap: 16px; }
 .user-card {
-  background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
+  background: #fff; border: 1px solid #E5E7EB; border-radius: 16px;
   padding: 28px 24px; text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
 }
 .avatar-section { margin-bottom: 20px; }
 .avatar {
   width: 80px; height: 80px; border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  background: linear-gradient(135deg, #4285F4, #A78BFA);
   display: flex; align-items: center; justify-content: center;
   font-size: 40px; margin: 0 auto 12px;
+  color: #fff;
 }
-.avatar-section h2 { font-size: 20px; margin-bottom: 4px; }
-.school { font-size: 13px; color: #6b7280; margin-bottom: 2px; }
-.join-date { font-size: 12px; color: #9ca3af; }
+.avatar-section h2 { font-size: 20px; margin-bottom: 4px; color: #1F2937; }
+.school { font-size: 13px; color: #6B7280; margin-bottom: 2px; }
+.join-date { font-size: 12px; color: #9CA3AF; }
 
 .stats-grid {
   display: flex; justify-content: space-around; padding: 16px 0;
-  border-top: 1px solid #f3f4f6; border-bottom: 1px solid #f3f4f6; margin-bottom: 16px;
+  border-top: 1px solid #F3F4F6; border-bottom: 1px solid #F3F4F6; margin-bottom: 16px;
 }
 .stat-item { text-align: center; }
-.stat-num { display: block; font-size: 20px; font-weight: 700; color: #2563eb; }
-.stat-label { font-size: 12px; color: #9ca3af; }
+.stat-num { display: block; font-size: 22px; font-weight: 700; color: #4285F4; }
+.stat-label { font-size: 12px; color: #9CA3AF; }
 
 .edit-btn {
-  width: 100%; padding: 10px; background: #f3f4f6; border: none; border-radius: 8px;
+  width: 100%; padding: 10px; background: #F3F4F6; border: none; border-radius: 10px;
   font-size: 14px; cursor: pointer; transition: all 0.2s; font-weight: 600;
+  color: #374151; font-family: inherit;
 }
-.edit-btn:hover { background: #e5e7eb; }
+.edit-btn:hover { background: #E5E7EB; }
 
-/* 右侧内容 */
-.user-content { flex: 1; }
-.menu-section { margin-bottom: 24px; }
-.menu-section h3 { font-size: 16px; margin-bottom: 12px; color: #374151; }
+.quick-links { display: flex; gap: 10px; }
+.quick-link {
+  flex: 1; text-align: center; padding: 12px 8px; border-radius: 12px;
+  background: #fff; border: 1px solid #E5E7EB; text-decoration: none;
+  font-size: 13px; font-weight: 600; color: #374151; transition: all 0.2s;
+}
+.quick-link:hover { border-color: #4285F4; color: #4285F4; }
 
-.menu-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+/* ===== 右侧内容 ===== */
+.user-content { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+
+.content-section {
+  background: #fff; border: 1px solid #E5E7EB; border-radius: 16px;
+  padding: 24px 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
 }
-.menu-item {
-  background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
-  padding: 20px 12px; text-align: center; cursor: pointer; transition: all 0.2s;
-  display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 24px;
+.content-section h3 {
+  font-size: 17px; margin-bottom: 16px; color: #1F2937;
+  display: flex; align-items: center; gap: 10px;
 }
-.menu-item span { font-size: 13px; font-weight: 600; color: #374151; }
-.menu-item:hover { border-color: #2563eb; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+.section-count {
+  font-size: 13px; font-weight: 400; color: #9CA3AF;
+}
+.section-desc {
+  font-size: 13px; color: #6B7280; margin-bottom: 16px; line-height: 1.6;
+}
+
+/* ===== 编辑表单 ===== */
+.edit-form { display: flex; flex-direction: column; gap: 14px; }
+.edit-row { display: flex; align-items: center; gap: 12px; }
+.edit-row label {
+  width: 60px; font-size: 14px; font-weight: 600; color: #374151; flex-shrink: 0;
+}
+.edit-row input {
+  flex: 1; padding: 9px 12px; border: 1px solid #D1D5DB; border-radius: 8px;
+  font-size: 14px; background: #F9FAFB; transition: all 0.2s; font-family: inherit;
+}
+.edit-row input:focus {
+  outline: none; border-color: #4285F4; background: #fff;
+  box-shadow: 0 0 0 3px rgba(66,133,244,0.1);
+}
+.save-profile-btn {
+  align-self: flex-start; padding: 10px 24px; border: none; border-radius: 10px;
+  background: linear-gradient(135deg, #4285F4, #A78BFA); color: #fff;
+  font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit;
+}
+.save-profile-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(66,133,244,0.3); }
+.save-success { color: #059669; font-size: 14px; font-weight: 600; }
+
+/* ===== 空状态 ===== */
+.empty-hint {
+  text-align: center; padding: 32px 16px; color: #9CA3AF;
+}
+.empty-hint span { font-size: 36px; display: block; margin-bottom: 12px; }
+.empty-hint p { font-size: 13px; margin-top: 4px; }
+
+/* ===== 收藏列表 ===== */
+.fav-list { display: flex; flex-direction: column; gap: 8px; }
+.fav-item {
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  border: 1px solid #F3F4F6; border-radius: 10px; transition: all 0.2s;
+}
+.fav-item:hover { border-color: #E5E7EB; background: #FAFAFA; }
+.fav-type-icon { font-size: 24px; flex-shrink: 0; }
+.fav-info { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fav-title {
+  font-size: 14px; font-weight: 600; color: #1F2937;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.fav-meta { font-size: 12px; color: #9CA3AF; }
+.fav-remove-btn {
+  background: none; border: 1px solid transparent; border-radius: 8px;
+  padding: 6px 10px; cursor: pointer; font-size: 14px; transition: all 0.2s;
+}
+.fav-remove-btn:hover { background: rgba(239,68,68,0.06); border-color: #FCA5A5; }
+
+/* ===== 发布链接 ===== */
+.publish-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.publish-link {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 16px; border: 1px solid #F3F4F6; border-radius: 10px;
+  text-decoration: none; font-size: 14px; font-weight: 600; color: #374151;
+  transition: all 0.2s;
+}
+.publish-link:hover { border-color: #4285F4; background: rgba(66,133,244,0.03); }
+.link-hint { font-size: 12px; color: #9CA3AF; font-weight: 400; }
+
+/* ===== 账号信息 ===== */
+.info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.info-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 14px; background: #F9FAFB; border-radius: 8px;
+}
+.info-label { font-size: 13px; color: #6B7280; font-weight: 500; }
+.info-value { font-size: 14px; color: #1F2937; font-weight: 600; }
+.status-online { color: #059669 !important; }
+.info-hint { margin-top: 16px; font-size: 12px; color: #9CA3AF; text-align: center; }
 </style>

@@ -28,12 +28,12 @@ export function getGroupBuys(): Promise<GroupBuy[]> {
   return http.get('/groupBuys').then((res) => res.data)
 }
 
-export function createGroupBuy(data: GroupBuyForm): Promise<GroupBuy> {
+export function createGroupBuy(data: GroupBuyForm, publisherName?: string): Promise<GroupBuy> {
   return http
     .post('/groupBuys', {
       ...data,
       currentCount: 1,
-      publisher: '当前用户',
+      publisher: publisherName || '当前用户',
       status: 'open',
     })
     .then((res) => res.data)

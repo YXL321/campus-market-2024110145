@@ -27,13 +27,13 @@ export function getTrades(): Promise<Trade[]> {
   return http.get('/trades').then((res) => res.data)
 }
 
-export function createTrade(data: TradeForm): Promise<Trade> {
+export function createTrade(data: TradeForm, sellerName?: string): Promise<Trade> {
   const now = new Date()
   const timeStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
   return http
     .post('/trades', {
       ...data,
-      seller: '当前用户',
+      seller: sellerName || '当前用户',
       publishTime: timeStr,
       image: '',
       status: 'open',

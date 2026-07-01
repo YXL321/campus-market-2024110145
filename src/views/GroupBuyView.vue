@@ -42,8 +42,18 @@
           </div>
           <div class="group-footer-row">
             <span class="deadline">⏰ {{ item.deadline }}</span>
-            <span class="price" v-if="item.price > 0">¥{{ item.price }}/人</span>
-            <span class="price free" v-else>免费</span>
+            <div class="footer-actions">
+              <button
+                class="fav-btn"
+                :class="{ favorited: favoriteStore.isFavorite('groupBuy', item.id) }"
+                @click.stop="favoriteStore.toggleFavorite('groupBuy', item.id, item.title)"
+                :title="favoriteStore.isFavorite('groupBuy', item.id) ? '取消收藏' : '添加收藏'"
+              >
+                {{ favoriteStore.isFavorite('groupBuy', item.id) ? '❤️' : '🤍' }}
+              </button>
+              <span class="price" v-if="item.price > 0">¥{{ item.price }}/人</span>
+              <span class="price free" v-else>免费</span>
+            </div>
           </div>
         </template>
       </ItemCard>
@@ -101,7 +111,10 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { getGroupBuys, type GroupBuy } from '@/api/groupBuy'
+import { useFavoriteStore } from '@/stores/favorite'
 import ItemCard from '@/components/ItemCard.vue'
+
+const favoriteStore = useFavoriteStore()
 import EmptyState from '@/components/EmptyState.vue'
 import DetailModal from '@/components/DetailModal.vue'
 
@@ -173,6 +186,26 @@ function statusLabel(s: string): string {
 .progress-bar { height: 6px; background: #F3F4F6; border-radius: 3px; margin-bottom: 12px; overflow: hidden; }
 .progress-fill { height: 100%; background: linear-gradient(90deg, #34D399, #10B981); border-radius: 3px; transition: width 0.5s; }
 .group-footer-row { display: flex; justify-content: space-between; align-items: center; }
+.footer-actions { display: flex; align-items: center; gap: 10px; }
+.fav-btn {
+  background: none;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  line-height: 1;
+}
+.fav-btn:hover {
+  border-color: #F87171;
+  background: rgba(248,113,113,0.06);
+  transform: scale(1.15);
+}
+.fav-btn.favorited {
+  border-color: #F87171;
+  background: rgba(248,113,113,0.08);
+}
 .deadline { font-size: 12px; color: #9CA3AF; }
 .price { font-size: 18px; font-weight: 700; color: #4285F4; }
 .price.free { font-size: 14px; color: #34D399; font-weight: 600; }

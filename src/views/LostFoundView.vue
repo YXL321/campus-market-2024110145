@@ -35,8 +35,18 @@
         <template #footer>
           <div class="lost-footer-row">
             <span>📞 {{ item.contact }}</span>
-            <span class="reward" v-if="item.reward > 0">💰 酬谢{{ item.reward }}元</span>
-            <span class="no-reward" v-else>无酬谢</span>
+            <div class="footer-actions">
+              <button
+                class="fav-btn"
+                :class="{ favorited: favoriteStore.isFavorite('lostFound', item.id) }"
+                @click.stop="favoriteStore.toggleFavorite('lostFound', item.id, item.title)"
+                :title="favoriteStore.isFavorite('lostFound', item.id) ? '取消收藏' : '添加收藏'"
+              >
+                {{ favoriteStore.isFavorite('lostFound', item.id) ? '❤️' : '🤍' }}
+              </button>
+              <span class="reward" v-if="item.reward > 0">💰 酬谢{{ item.reward }}元</span>
+              <span class="no-reward" v-else>无酬谢</span>
+            </div>
           </div>
         </template>
       </ItemCard>
@@ -95,7 +105,10 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { getLostFounds, type LostFound } from '@/api/lostFound'
+import { useFavoriteStore } from '@/stores/favorite'
 import ItemCard from '@/components/ItemCard.vue'
+
+const favoriteStore = useFavoriteStore()
 import EmptyState from '@/components/EmptyState.vue'
 import DetailModal from '@/components/DetailModal.vue'
 
@@ -155,6 +168,26 @@ function statusLabel(s: string): string {
 .lost-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 
 .lost-footer-row { display: flex; justify-content: space-between; font-size: 13px; color: #4B5563; align-items: center; }
+.footer-actions { display: flex; align-items: center; gap: 10px; }
+.fav-btn {
+  background: none;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  line-height: 1;
+}
+.fav-btn:hover {
+  border-color: #F87171;
+  background: rgba(248,113,113,0.06);
+  transform: scale(1.15);
+}
+.fav-btn.favorited {
+  border-color: #F87171;
+  background: rgba(248,113,113,0.08);
+}
 .reward { color: #FB923C; font-weight: 600; }
 .no-reward { color: #9CA3AF; font-size: 12px; }
 

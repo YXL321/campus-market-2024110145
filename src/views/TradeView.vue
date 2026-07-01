@@ -45,7 +45,17 @@
         <template #footer>
           <div class="trade-price-row">
             <span class="price">¥{{ item.price }}</span>
-            <span class="condition">{{ item.condition }}</span>
+            <div class="footer-actions">
+              <button
+                class="fav-btn"
+                :class="{ favorited: favoriteStore.isFavorite('trade', item.id) }"
+                @click.stop="favoriteStore.toggleFavorite('trade', item.id, item.title)"
+                :title="favoriteStore.isFavorite('trade', item.id) ? '取消收藏' : '添加收藏'"
+              >
+                {{ favoriteStore.isFavorite('trade', item.id) ? '❤️' : '🤍' }}
+              </button>
+              <span class="condition">{{ item.condition }}</span>
+            </div>
           </div>
         </template>
       </ItemCard>
@@ -102,10 +112,12 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { getTrades, type Trade } from '@/api/trade'
+import { useFavoriteStore } from '@/stores/favorite'
 import ItemCard from '@/components/ItemCard.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import DetailModal from '@/components/DetailModal.vue'
 
+const favoriteStore = useFavoriteStore()
 const trades = ref<Trade[]>([])
 const modalVisible = ref(false)
 const selectedItem = ref<Trade | null>(null)
@@ -200,6 +212,26 @@ function statusLabel(s: string): string {
 
 .trade-price-row { display: flex; justify-content: space-between; align-items: center; }
 .price { font-size: 22px; font-weight: 700; color: #FB923C; }
+.footer-actions { display: flex; align-items: center; gap: 10px; }
+.fav-btn {
+  background: none;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+  line-height: 1;
+}
+.fav-btn:hover {
+  border-color: #F87171;
+  background: rgba(248,113,113,0.06);
+  transform: scale(1.15);
+}
+.fav-btn.favorited {
+  border-color: #F87171;
+  background: rgba(248,113,113,0.08);
+}
 .condition {
   font-size: 12px; color: #34D399; background: rgba(52,211,153,0.1);
   padding: 3px 10px; border-radius: 6px; font-weight: 600;
