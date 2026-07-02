@@ -145,12 +145,14 @@ import { getLostFounds, type LostFound } from '@/api/lostFound'
 import { getGroupBuys, type GroupBuy } from '@/api/groupBuy'
 import { getErrands, type Errand } from '@/api/errand'
 import { useFavoriteStore } from '@/stores/favorite'
+import { useUserStore } from '@/stores/user'
 import ItemCard from '@/components/ItemCard.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import DetailModal from '@/components/DetailModal.vue'
 
 const router = useRouter()
 const favoriteStore = useFavoriteStore()
+const userStore = useUserStore()
 
 // ===== 带类型标记的统一数据项 =====
 type LatestItem = (Trade | LostFound | GroupBuy | Errand) & {
@@ -206,6 +208,10 @@ onMounted(async () => {
 
 // ===== 打开详情 =====
 function openDetail(item: LatestItem) {
+  if (!userStore.isLoggedIn) {
+    router.push('/login')
+    return
+  }
   selectedItem.value = item
   modalVisible.value = true
 }

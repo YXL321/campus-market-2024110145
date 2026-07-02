@@ -122,8 +122,10 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { getTrades, type Trade } from '@/api/trade'
 import { useFavoriteStore } from '@/stores/favorite'
+import { useUserStore } from '@/stores/user'
 import ItemCard from '@/components/ItemCard.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import LoadingState from '@/components/LoadingState.vue'
@@ -132,6 +134,8 @@ import SearchBar from '@/components/SearchBar.vue'
 import DetailModal from '@/components/DetailModal.vue'
 
 const favoriteStore = useFavoriteStore()
+const userStore = useUserStore()
+const router = useRouter()
 const trades = ref<Trade[]>([])
 const loading = ref(false)
 const error = ref(false)
@@ -168,6 +172,10 @@ const modalVisible = ref(false)
 const selectedItem = ref<Trade | null>(null)
 
 function openDetail(item: Trade) {
+  if (!userStore.isLoggedIn) {
+    router.push('/login')
+    return
+  }
   selectedItem.value = item
   modalVisible.value = true
 }

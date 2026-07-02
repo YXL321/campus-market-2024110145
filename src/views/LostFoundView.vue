@@ -104,11 +104,15 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { getLostFounds, type LostFound } from '@/api/lostFound'
 import { useFavoriteStore } from '@/stores/favorite'
+import { useUserStore } from '@/stores/user'
 import ItemCard from '@/components/ItemCard.vue'
 
 const favoriteStore = useFavoriteStore()
+const userStore = useUserStore()
+const router = useRouter()
 import EmptyState from '@/components/EmptyState.vue'
 import DetailModal from '@/components/DetailModal.vue'
 
@@ -121,6 +125,10 @@ onMounted(async () => {
 })
 
 function openDetail(item: LostFound) {
+  if (!userStore.isLoggedIn) {
+    router.push('/login')
+    return
+  }
   selectedItem.value = item
   modalVisible.value = true
 }
