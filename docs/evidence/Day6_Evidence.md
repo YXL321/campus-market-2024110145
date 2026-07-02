@@ -4,7 +4,7 @@
 
 今天在 Day5 Pinia 状态管理和用户中心的基础上，实现了 Mock 注册/登录闭环，并对项目交互体验进行了系统优化。具体包括：
 
-- 在 db.json 中新增了 users 数据资源，包含测试账号 student/123456。
+- 在 db.json 中新增了users数据资源，包含测试账号 student/123456。
 - 创建了 src/api/user.ts 用户 API 模块，封装 getUsers 和 createUser 方法。
 - 创建了 LoginView.vue 登录页面和 RegisterView.vue 注册页面，均使用 FormField 组件统一表单项样式。
 - 注册时检查用户名重复（GET /users 查询 → POST /users 写入），成功后跳转到登录页。
