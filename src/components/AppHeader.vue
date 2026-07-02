@@ -10,19 +10,35 @@
 
     <div class="header-right">
       <RouterLink to="/message" class="header-action" title="消息">🔔</RouterLink>
-      <RouterLink to="/user" class="header-action user-action" title="个人中心">
-        <span class="user-avatar">{{ userStore.avatar }}</span>
-        <span class="user-name">{{ userStore.displayName }}</span>
-      </RouterLink>
+
+      <template v-if="userStore.isLoggedIn">
+        <RouterLink to="/user" class="header-action user-action" title="个人中心">
+          <span class="user-avatar">{{ userStore.userAvatar }}</span>
+          <span class="user-name">{{ userStore.displayName }}</span>
+        </RouterLink>
+        <button class="logout-btn" @click="handleLogout" title="退出登录">🚪</button>
+      </template>
+
+      <template v-else>
+        <RouterLink to="/login" class="header-action auth-link">登录</RouterLink>
+        <RouterLink to="/register" class="header-action auth-link register-link">注册</RouterLink>
+      </template>
     </div>
   </header>
 </template>
 
 <script setup lang="ts">
+import { useRouter } from 'vue-router'
 import AppNav from './AppNav.vue'
 import { useUserStore } from '@/stores/user'
 
+const router = useRouter()
 const userStore = useUserStore()
+
+function handleLogout() {
+  userStore.logout()
+  router.push('/')
+}
 </script>
 
 <style scoped>
@@ -117,5 +133,32 @@ const userStore = useUserStore()
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.logout-btn {
+  background: none;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.logout-btn:hover { background: rgba(239,68,68,0.06); border-color: #FCA5A5; }
+
+.auth-link {
+  font-size: 14px !important;
+  font-weight: 600;
+  padding: 7px 16px !important;
+  color: #4285F4;
+}
+.register-link {
+  background: linear-gradient(135deg, #4285F4, #A78BFA);
+  color: #fff !important;
+  border-radius: 10px;
+}
+.register-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(66,133,244,0.3);
 }
 </style>

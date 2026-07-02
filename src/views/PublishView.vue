@@ -243,7 +243,7 @@
 
         <!-- ===== 提示信息 ===== -->
         <div class="form-hint">
-          <span>💡 发布人将显示为「{{ userStore.username }}」，可在个人中心修改</span>
+          <span>💡 发布人将显示为「{{ userStore.displayName }}」</span>
         </div>
 
         <!-- ===== 提交 & 重置按钮 ===== -->
@@ -482,6 +482,13 @@ async function handleSubmit() {
   successMsg.value = ''
   errorMsg.value = ''
 
+  // 未登录不能发布
+  if (!userStore.isLoggedIn || !userStore.currentUser) {
+    errorMsg.value = '⚠️ 请先登录后再发布信息'
+    setTimeout(() => router.push('/login'), 1000)
+    return
+  }
+
   if (!validate()) {
     errorMsg.value = '请检查并修正表单中的错误后再提交'
     // 滚动到第一个错误字段
@@ -494,16 +501,16 @@ async function handleSubmit() {
 
     switch (form.type) {
       case 'trade':
-        await createTrade(payload as TradeForm, userStore.username)
+        await createTrade(payload as TradeForm, userStore.displayName)
         break
       case 'lostFound':
         await createLostFound(payload as LostFoundForm)
         break
       case 'groupBuy':
-        await createGroupBuy(payload as GroupBuyForm, userStore.username)
+        await createGroupBuy(payload as GroupBuyForm, userStore.displayName)
         break
       case 'errand':
-        await createErrand(payload as ErrandForm, userStore.username)
+        await createErrand(payload as ErrandForm, userStore.displayName)
         break
       default:
         throw new Error('未知的发布类型')

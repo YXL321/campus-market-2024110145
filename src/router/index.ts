@@ -6,6 +6,8 @@ import LostFoundView from '../views/LostFoundView.vue'
 import GroupBuyView from '../views/GroupBuyView.vue'
 import ErrandView from '../views/ErrandView.vue'
 import PublishView from '../views/PublishView.vue'
+import LoginView from '../views/LoginView.vue'
+import RegisterView from '../views/RegisterView.vue'
 import MessageView from '../views/MessageView.vue'
 import UserCenterView from '../views/UserCenterView.vue'
 
@@ -58,6 +60,22 @@ const router = createRouter({
       component: PublishView,
       meta: {
         title: '发布信息',
+      },
+    },
+    {
+      path: '/login',
+      name: 'login',
+      component: LoginView,
+      meta: {
+        title: '登录',
+      },
+    },
+    {
+      path: '/register',
+      name: 'register',
+      component: RegisterView,
+      meta: {
+        title: '注册',
       },
     },
     {

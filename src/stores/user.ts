@@ -1,66 +1,95 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
+import { getUsers, type User } from '@/api/user'
+
+const STORAGE_KEY = 'campus-market-current-user'
 
 export const useUserStore = defineStore('user', () => {
-  // ===== 模拟用户状态 =====
-  const username = ref('校园用户')
-  const nickname = ref('校园用户')
-  const avatar = ref('🐱')
-  const school = ref('示范大学')
-  const department = ref('计算机科学')
-  const grade = ref('2024级')
-  const joinDate = ref('2026-03')
-  const isLoggedIn = ref(true)
+  // ===== 状态 =====
+  const isLoggedIn = ref(false)
+  const currentUser = ref<User | null>(null)
 
   // ===== Getters =====
-  const displayName = computed(() => nickname.value || username.value)
+  const displayName = computed(() => currentUser.value?.name || '未登录')
 
-  const fullSchool = computed(() => {
-    if (school.value && department.value) {
-      return `${school.value} · ${department.value}`
-    }
-    return school.value || department.value || ''
+  const userDescription = computed(() => {
+    if (!currentUser.value) return '请先登录'
+    return `${currentUser.value.college} · ${currentUser.value.grade}`
   })
 
-  const schoolWithGrade = computed(() => {
-    if (fullSchool.value && grade.value) {
-      return `${fullSchool.value} · ${grade.value}`
-    }
-    return fullSchool.value || grade.value || ''
+  const userAvatar = computed(() => {
+    if (!currentUser.value) return '👤'
+    return currentUser.value.name.slice(0, 1)
   })
+
+  const username = computed(() => currentUser.value?.username || '')
 
   // ===== Actions =====
-  function updateProfile(profile: Partial<{
-    username: string
-    nickname: string
-    avatar: string
-    school: string
-    department: string
-    grade: string
-  }>) {
-    if (profile.username !== undefined) username.value = profile.username
-    if (profile.nickname !== undefined) nickname.value = profile.nickname
-    if (profile.avatar !== undefined) avatar.value = profile.avatar
-    if (profile.school !== undefined) school.value = profile.school
-    if (profile.department !== undefined) department.value = profile.department
-    if (profile.grade !== undefined) grade.value = profile.grade
+
+  /** 登录：从 JSON Server 查询用户并校验密码 */
+  async function login(inputUsername: string, password: string) {
+    const res = await getUsers()
+    const users: User[] = res.data
+
+    const user = users.find(
+      (u) => u.username === inputUsername && u.password === password,
+    )
+
+    if (!user) {
+      throw new Error('账号或密码错误')
+    }
+
+    currentUser.value = user
+    isLoggedIn.value = true
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(user))
+  }
+
+  /** 刷新页面后从 localStorage 恢复登录状态 */
+  function restoreLogin() {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (!raw) return
+
+    try {
+      const user: User = JSON.parse(raw)
+      currentUser.value = user
+      isLoggedIn.value = true
+    } catch {
+      localStorage.removeItem(STORAGE_KEY)
+    }
+  }
+
+  /** 退出登录：清空 Pinia 和 localStorage */
+  function logout() {
+    currentUser.value = null
+    isLoggedIn.value = false
+    localStorage.removeItem(STORAGE_KEY)
+  }
+
+  /** 更新个人资料（仅修改本地状态，不写回 JSON Server） */
+  function updateProfile(profile: Partial<Pick<User, 'name' | 'college' | 'grade' | 'avatar' | 'bio'>>) {
+    if (!currentUser.value) return
+    if (profile.name !== undefined) currentUser.value.name = profile.name
+    if (profile.college !== undefined) currentUser.value.college = profile.college
+    if (profile.grade !== undefined) currentUser.value.grade = profile.grade
+    if (profile.avatar !== undefined) currentUser.value.avatar = profile.avatar
+    if (profile.bio !== undefined) currentUser.value.bio = profile.bio
+    // 同步更新 localStorage
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUser.value))
   }
 
   return {
     // state
-    username,
-    nickname,
-    avatar,
-    school,
-    department,
-    grade,
-    joinDate,
     isLoggedIn,
+    currentUser,
     // getters
     displayName,
-    fullSchool,
-    schoolWithGrade,
+    userDescription,
+    userAvatar,
+    username,
     // actions
+    login,
+    restoreLogin,
+    logout,
     updateProfile,
   }
 })

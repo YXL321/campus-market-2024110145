@@ -9,16 +9,26 @@
       </div>
     </div>
 
-    <div class="user-layout">
+    <!-- 未登录状态 -->
+    <div v-if="!userStore.isLoggedIn" class="not-logged-in">
+      <div class="auth-prompt">
+        <span class="prompt-icon">🔒</span>
+        <h2>请先登录</h2>
+        <p>登录后可以查看个人资料、我的收藏和我的发布</p>
+        <RouterLink to="/login" class="login-link">去登录</RouterLink>
+        <RouterLink to="/register" class="register-link">注册新账号</RouterLink>
+      </div>
+    </div>
+
+    <div v-else class="user-layout">
       <!-- ===== 左侧：用户卡片 ===== -->
       <div class="user-sidebar">
         <div class="user-card">
           <!-- 头像 -->
           <div class="avatar-section">
-            <div class="avatar">{{ userStore.avatar }}</div>
+            <div class="avatar">{{ userStore.userAvatar }}</div>
             <h2>{{ userStore.displayName }}</h2>
-            <p class="school">{{ userStore.schoolWithGrade }}</p>
-            <p class="join-date">📅 {{ userStore.joinDate }} 加入</p>
+            <p class="school">{{ userStore.userDescription }}</p>
           </div>
 
           <!-- 统计数据 -->
@@ -53,24 +63,16 @@
           <h3>✏️ 编辑个人资料</h3>
           <div class="edit-form">
             <div class="edit-row">
-              <label>头像</label>
-              <input v-model="editForm.avatar" type="text" placeholder="输入 emoji 头像" maxlength="4" />
-            </div>
-            <div class="edit-row">
               <label>昵称</label>
-              <input v-model="editForm.nickname" type="text" placeholder="你的昵称" maxlength="20" />
+              <input v-model="editForm.name" type="text" placeholder="你的昵称" maxlength="20" />
             </div>
             <div class="edit-row">
-              <label>学校</label>
-              <input v-model="editForm.school" type="text" placeholder="学校名称" />
-            </div>
-            <div class="edit-row">
-              <label>院系</label>
-              <input v-model="editForm.department" type="text" placeholder="院系/专业" />
+              <label>学院</label>
+              <input v-model="editForm.college" type="text" placeholder="学院名称" />
             </div>
             <div class="edit-row">
               <label>年级</label>
-              <input v-model="editForm.grade" type="text" placeholder="如：2024级" />
+              <input v-model="editForm.grade" type="text" placeholder="如：2023级" />
             </div>
             <button class="save-profile-btn" @click="saveProfile">💾 保存资料</button>
             <p v-if="profileSaved" class="save-success">✅ 资料已更新</p>
@@ -152,31 +154,23 @@
           <div class="info-grid">
             <div class="info-item">
               <span class="info-label">用户名</span>
-              <span class="info-value">{{ userStore.username }}</span>
+              <span class="info-value">{{ userStore.currentUser?.username || '-' }}</span>
             </div>
             <div class="info-item">
               <span class="info-label">昵称</span>
-              <span class="info-value">{{ userStore.nickname }}</span>
+              <span class="info-value">{{ userStore.displayName }}</span>
             </div>
             <div class="info-item">
-              <span class="info-label">学校</span>
-              <span class="info-value">{{ userStore.school || '未设置' }}</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">院系</span>
-              <span class="info-value">{{ userStore.department || '未设置' }}</span>
+              <span class="info-label">学院</span>
+              <span class="info-value">{{ userStore.currentUser?.college || '未设置' }}</span>
             </div>
             <div class="info-item">
               <span class="info-label">年级</span>
-              <span class="info-value">{{ userStore.grade || '未设置' }}</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">加入时间</span>
-              <span class="info-value">{{ userStore.joinDate }}</span>
+              <span class="info-value">{{ userStore.currentUser?.grade || '未设置' }}</span>
             </div>
             <div class="info-item">
               <span class="info-label">登录状态</span>
-              <span class="info-value status-online">🟢 模拟登录中</span>
+              <span class="info-value status-online">🟢 已登录</span>
             </div>
             <div class="info-item">
               <span class="info-label">收藏数量</span>
@@ -209,19 +203,15 @@ const showEdit = ref(false)
 const profileSaved = ref(false)
 
 const editForm = reactive({
-  avatar: userStore.avatar,
-  nickname: userStore.nickname,
-  school: userStore.school,
-  department: userStore.department,
-  grade: userStore.grade,
+  name: userStore.currentUser?.name || '',
+  college: userStore.currentUser?.college || '',
+  grade: userStore.currentUser?.grade || '',
 })
 
 function saveProfile() {
   userStore.updateProfile({
-    avatar: editForm.avatar || '🐱',
-    nickname: editForm.nickname || userStore.username,
-    school: editForm.school,
-    department: editForm.department,
+    name: editForm.name,
+    college: editForm.college,
     grade: editForm.grade,
   })
   profileSaved.value = true
@@ -253,12 +243,12 @@ onMounted(async () => {
       getErrands(),
     ])
 
-    const username = userStore.username
+    const publisherName = userStore.displayName
     const results: MyPublish[] = []
 
     // 筛选二手交易
     trades
-      .filter((t) => t.seller === username)
+      .filter((t) => t.seller === publisherName)
       .forEach((t) =>
         results.push({
           _type: 'trade',
@@ -271,7 +261,7 @@ onMounted(async () => {
 
     // 筛选拼单搭子
     groupBuys
-      .filter((g) => g.publisher === username)
+      .filter((g) => g.publisher === publisherName)
       .forEach((g) =>
         results.push({
           _type: 'groupBuy',
@@ -284,7 +274,7 @@ onMounted(async () => {
 
     // 筛选跑腿委托
     errands
-      .filter((e) => e.publisher === username)
+      .filter((e) => e.publisher === publisherName)
       .forEach((e) =>
         results.push({
           _type: 'errand',
@@ -297,7 +287,7 @@ onMounted(async () => {
 
     // 失物招领使用 contact 字段匹配（没有明确的 publisher）
     lostFounds
-      .filter((l) => l.contact && l.contact.includes(username))
+      .filter((l) => l.contact && l.contact.includes(publisherName))
       .forEach((l) =>
         results.push({
           _type: 'lostFound',
@@ -377,6 +367,50 @@ function typeLabel(type: FavoriteItem['type']): string {
   background-clip: text;
 }
 .hero-content p { color: #6B7280; font-size: 15px; }
+
+/* ===== 未登录 ===== */
+.not-logged-in {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 24px;
+}
+.auth-prompt {
+  text-align: center;
+  background: #fff;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 48px 40px;
+  max-width: 420px;
+}
+.prompt-icon { font-size: 48px; display: block; margin-bottom: 16px; }
+.auth-prompt h2 { font-size: 22px; margin-bottom: 8px; color: #1F2937; }
+.auth-prompt p { color: #6B7280; font-size: 14px; margin-bottom: 24px; line-height: 1.6; }
+.login-link {
+  display: inline-block;
+  padding: 12px 32px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4285F4, #A78BFA);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  transition: all 0.2s;
+  margin-right: 12px;
+}
+.login-link:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(66,133,244,0.35); }
+.register-link {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: 1px solid #E5E7EB;
+  color: #374151;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.register-link:hover { border-color: #4285F4; color: #4285F4; }
 
 /* ===== 布局 ===== */
 .user-layout { display: flex; gap: 24px; align-items: flex-start; }

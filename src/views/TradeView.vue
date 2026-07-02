@@ -9,27 +9,38 @@
       </div>
     </div>
 
-    <!-- 筛选栏 -->
-    <div class="filter-bar">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" placeholder="搜索二手商品..." />
-      </div>
-      <div class="filter-tags">
-        <span class="tag active">全部</span>
-        <span class="tag">📚 教材教辅</span>
-        <span class="tag">💻 数码电子</span>
-        <span class="tag">🏠 生活用品</span>
-        <span class="tag">🚲 出行工具</span>
-      </div>
-    </div>
+    <!-- 搜索栏 -->
+    <SearchBar v-model="keyword" placeholder="搜索商品标题、分类、地点或描述" />
+
+    <!-- 加载状态 -->
+    <LoadingState v-if="loading" text="正在加载二手交易信息..." />
+
+    <!-- 错误状态 -->
+    <ErrorState
+      v-else-if="error"
+      message="二手交易数据加载失败，请检查 Mock 服务是否正常运行"
+      show-retry
+      @retry="loadTrades"
+    />
+
+    <!-- 空状态 -->
+    <EmptyState
+      v-else-if="trades.length > 0 && filteredTrades.length === 0"
+      icon="🔍"
+      title="未找到匹配商品"
+      :description="`没有找到包含「${keyword}」的二手商品`"
+    />
+    <EmptyState
+      v-else-if="trades.length === 0"
+      icon="🛒"
+      title="暂无商品"
+      description="还没有人发布二手商品，快来发布第一条吧~"
+    />
 
     <!-- 列表 -->
-    <EmptyState v-if="trades.length === 0" icon="🛒" title="暂无商品" description="还没有人发布二手商品，快来发布第一条吧~" />
-
     <div v-else class="trade-grid">
       <ItemCard
-        v-for="item in trades"
+        v-for="item in filteredTrades"
         :key="item.id"
         :title="item.title"
         :description="item.description"
@@ -110,21 +121,51 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { getTrades, type Trade } from '@/api/trade'
 import { useFavoriteStore } from '@/stores/favorite'
 import ItemCard from '@/components/ItemCard.vue'
 import EmptyState from '@/components/EmptyState.vue'
+import LoadingState from '@/components/LoadingState.vue'
+import ErrorState from '@/components/ErrorState.vue'
+import SearchBar from '@/components/SearchBar.vue'
 import DetailModal from '@/components/DetailModal.vue'
 
 const favoriteStore = useFavoriteStore()
 const trades = ref<Trade[]>([])
+const loading = ref(false)
+const error = ref(false)
+const keyword = ref('')
+
+const filteredTrades = computed(() => {
+  const q = keyword.value.trim()
+  if (!q) return trades.value
+  return trades.value.filter(
+    (item) =>
+      item.title.includes(q) ||
+      item.category.includes(q) ||
+      item.location.includes(q) ||
+      item.description.includes(q),
+  )
+})
+
+async function loadTrades() {
+  loading.value = true
+  error.value = false
+  try {
+    trades.value = await getTrades()
+  } catch {
+    error.value = true
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(() => {
+  loadTrades()
+})
 const modalVisible = ref(false)
 const selectedItem = ref<Trade | null>(null)
-
-onMounted(async () => {
-  trades.value = await getTrades()
-})
 
 function openDetail(item: Trade) {
   selectedItem.value = item
