@@ -10,9 +10,9 @@
       <div class="footer-content">
         <span>© 2026 校园轻集市 — 轻量、可信、面向校园生活</span>
         <span class="footer-links">
-          <a href="#">关于我们</a>
-          <a href="#">用户协议</a>
-          <a href="#">帮助中心</a>
+          <RouterLink to="/about">关于我们</RouterLink>
+          <RouterLink to="/agreement">用户协议</RouterLink>
+          <RouterLink to="/help">帮助中心</RouterLink>
         </span>
       </div>
     </footer>

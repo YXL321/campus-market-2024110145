@@ -10,6 +10,9 @@ import LoginView from '../views/LoginView.vue'
 import RegisterView from '../views/RegisterView.vue'
 import MessageView from '../views/MessageView.vue'
 import UserCenterView from '../views/UserCenterView.vue'
+import AboutView from '../views/AboutView.vue'
+import AgreementView from '../views/AgreementView.vue'
+import HelpView from '../views/HelpView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -92,6 +95,30 @@ const router = createRouter({
       component: UserCenterView,
       meta: {
         title: '个人中心',
+      },
+    },
+    {
+      path: '/about',
+      name: 'about',
+      component: AboutView,
+      meta: {
+        title: '关于我们',
+      },
+    },
+    {
+      path: '/agreement',
+      name: 'agreement',
+      component: AgreementView,
+      meta: {
+        title: '用户协议',
+      },
+    },
+    {
+      path: '/help',
+      name: 'help',
+      component: HelpView,
+      meta: {
+        title: '帮助中心',
       },
     },
   ],

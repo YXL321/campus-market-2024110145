@@ -83,7 +83,7 @@ async function handleLogin() {
   try {
     await userStore.login(form.username, form.password)
     router.push('/user')
-  } catch (err) {
+  } catch {
     loginError.value = '账号或密码错误，请检查后重试'
   } finally {
     submitting.value = false

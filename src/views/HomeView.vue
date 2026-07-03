@@ -235,7 +235,7 @@ const detailSubtitle = computed(() => {
 
 const detailMeta = computed(() => {
   if (!selectedItem.value) return []
-  const item = selectedItem.value as any
+  const item = selectedItem.value as Record<string, unknown>
   switch (item._type) {
     case 'trade':
       return [
