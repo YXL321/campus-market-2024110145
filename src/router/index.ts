@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useUserStore } from '@/stores/user'
 
 import HomeView from '../views/HomeView.vue'
 import TradeView from '../views/TradeView.vue'
@@ -122,6 +123,29 @@ const router = createRouter({
       },
     },
   ],
+})
+
+// 公开路由（无需登录即可访问）
+const PUBLIC_ROUTES = ['/login', '/register']
+
+router.beforeEach((to, _from, next) => {
+  const userStore = useUserStore()
+
+  if (userStore.isLoggedIn) {
+    // 已登录用户访问登录/注册页时重定向到首页
+    if (PUBLIC_ROUTES.includes(to.path)) {
+      next('/')
+    } else {
+      next()
+    }
+  } else {
+    // 未登录用户只能访问公开路由
+    if (PUBLIC_ROUTES.includes(to.path)) {
+      next()
+    } else {
+      next({ path: '/login', query: { redirect: to.fullPath } })
+    }
+  }
 })
 
 export default router

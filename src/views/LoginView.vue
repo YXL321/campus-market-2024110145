@@ -25,6 +25,11 @@
           />
         </FormField>
 
+        <label class="remember-me">
+          <input type="checkbox" v-model="rememberMe" />
+          <span>记住此账号</span>
+        </label>
+
         <p v-if="loginError" class="login-error">{{ loginError }}</p>
 
         <button class="btn-primary" type="submit" :disabled="submitting">
@@ -46,20 +51,34 @@
 
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import FormField from '@/components/FormField.vue'
 import { useUserStore } from '@/stores/user'
 
 const router = useRouter()
+const route = useRoute()
 const userStore = useUserStore()
+
+const REMEMBER_KEY = 'campus-market-remembered-username'
 
 const submitting = ref(false)
 const loginError = ref('')
+const rememberMe = ref(false)
 
 const form = reactive({
   username: '',
   password: '',
 })
+
+// 页面加载时恢复记住的账号
+function loadRememberedUsername() {
+  const saved = localStorage.getItem(REMEMBER_KEY)
+  if (saved) {
+    form.username = saved
+    rememberMe.value = true
+  }
+}
+loadRememberedUsername()
 
 const errors = reactive<Record<string, string>>({})
 
@@ -82,7 +101,17 @@ async function handleLogin() {
   submitting.value = true
   try {
     await userStore.login(form.username, form.password)
-    router.push('/user')
+
+    // 记住此账号
+    if (rememberMe.value) {
+      localStorage.setItem(REMEMBER_KEY, form.username)
+    } else {
+      localStorage.removeItem(REMEMBER_KEY)
+    }
+
+    // 登录后跳回之前想访问的页面，或默认到个人中心
+    const redirect = (route.query.redirect as string) || '/user'
+    router.push(redirect)
   } catch {
     loginError.value = '账号或密码错误，请检查后重试'
   } finally {
@@ -153,6 +182,22 @@ async function handleLogin() {
   font-size: 14px;
   font-weight: 500;
   text-align: center;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #6B7280;
+  cursor: pointer;
+  user-select: none;
+}
+.remember-me input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: #4285F4;
+  cursor: pointer;
 }
 
 .btn-primary {
